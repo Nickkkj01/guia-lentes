@@ -690,6 +690,22 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+  /* ===== REFORÇO DO EFEITO 3D E BRILHO ===== */
+  .home-card::after,
+  .rule-box::after {
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(139, 46, 126, 0.24),
+      rgba(226, 167, 218, 0.16) 45%,
+      transparent 72%
+    );
+  }
+
+  .home-card.tilt-active,
+  .rule-box.tilt-active {
+    box-shadow: 0 24px 44px rgba(94, 29, 85, 0.28), 0 0 0 1px rgba(139, 46, 126, 0.45);
+    z-index: 5;
+  }
 </style>
 </head>
 <body>
@@ -1408,18 +1424,32 @@
 
   buildLens("gelatinosa");
 
+  let lastScroll = window.scrollY || 0;
+  let scrollBoost = 0;
+  window.addEventListener("scroll", () => {
+    const cur = window.scrollY || 0;
+    scrollBoost += (cur - lastScroll) * 0.018;
+    lastScroll = cur;
+  }, { passive: true });
+
   let clock = 0;
   function animate() {
     requestAnimationFrame(animate);
     clock += 0.02;
+    const scrollProgress = Math.min(1, (window.scrollY || 0) / 360);
+
     if (!dragging) {
-      lensGroup.rotation.y += 0.007;
+      lensGroup.rotation.y += 0.008 + scrollBoost * 0.14;
+      lensGroup.rotation.x += ((0.42 + scrollProgress * 0.8) - lensGroup.rotation.x) * 0.07;
       lensGroup.position.y = Math.sin(clock) * 0.07;
     }
+    scrollBoost *= 0.88;
+
     if (currentScale < 1) {
       currentScale += (1 - currentScale) * 0.14;
-      lensGroup.scale.setScalar(currentScale);
     }
+    const zoom = currentScale * (1 + scrollProgress * 0.28);
+    lensGroup.scale.setScalar(zoom);
     renderer.render(scene, camera);
   }
   animate();
@@ -1449,13 +1479,13 @@
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const rx = ((y / rect.height) - 0.5) * -12;
-      const ry = ((x / rect.width) - 0.5) * 12;
+      const rx = ((y / rect.height) - 0.5) * -26;
+      const ry = ((x / rect.width) - 0.5) * 26;
 
       card.classList.add("tilt-active");
       card.style.setProperty("--mx", x + "px");
       card.style.setProperty("--my", y + "px");
-      card.style.transform = `perspective(850px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      card.style.transform = `perspective(600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-8px) scale(1.03)`;
     });
 
     card.addEventListener("pointerleave", () => {
