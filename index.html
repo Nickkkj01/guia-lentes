@@ -15,7 +15,10 @@
 <meta property="og:url" content="https://nickkkj01.github.io/guia-lentes/" />
 <meta property="og:image" content="https://nickkkj01.github.io/guia-lentes/card-tipos.jpg.jpeg" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23230821'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e2a7da' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2338bdf8' fill-opacity='0.35' stroke='%237dd3fc' stroke-width='2.5'/%3E%3Ccircle cx='27' cy='27' r='3' fill='%23ffffff'/%3E%3C/svg%3E" />
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
   :root {
     --bg: #f7f4f7;
     --surface: #ffffff;
@@ -1197,6 +1200,290 @@
     background: rgba(255, 255, 255, 0.16);
     transform: translateY(-2px);
   }
+    /* ===== PADRONIZAÇÃO GERAL + FONTE REDONDA + CONTRASTE ===== */
+  body.cinema-all-dark {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(216, 150, 207, 0.14), transparent 38%),
+      radial-gradient(circle at 88% 52%, rgba(56, 189, 248, 0.1), transparent 40%),
+      linear-gradient(180deg, #0d030e 0%, #170618 45%, #120413 100%) !important;
+    color: #efe4f3 !important;
+  }
+
+  .cinema-brand,
+  .hero-header.cinema-hero::before,
+  .cinema-hero-copy h1,
+  .section-view h2,
+  .section-view h3,
+  .cinema-cta-card h2 {
+    font-family: "Fredoka", "Nunito", sans-serif !important;
+    font-weight: 600 !important;
+  }
+
+  /* Cabeçalho mais completo e intuitivo */
+  .cinema-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f5e6f3;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(226, 167, 218, 0.34);
+  }
+
+  .cinema-eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6ee7b7;
+    box-shadow: 0 0 10px rgba(110, 231, 183, 0.9);
+  }
+
+  .cinema-hero-copy h1 {
+    font-size: clamp(2.35rem, 4.9vw, 3.85rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.01em !important;
+    color: #ffffff !important;
+    margin: 0 0 14px !important;
+  }
+
+  .cinema-title-accent {
+    display: inline-block;
+    background: linear-gradient(120deg, #f5c6ee 0%, #e2a7da 45%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+  }
+
+  .cinema-hero-sub {
+    font-family: "Nunito", sans-serif;
+    font-size: 1.06rem !important;
+    line-height: 1.55 !important;
+    color: rgba(245, 234, 246, 0.88) !important;
+    max-width: 48ch;
+    margin: 0 0 20px !important;
+  }
+
+  .cinema-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .cinema-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #f3e4f5;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(226, 167, 218, 0.24);
+  }
+
+  .cinema-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cinema-cta {
+    margin-top: 0 !important;
+    font-family: "Fredoka", "Nunito", sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+  }
+
+  .cinema-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 167, 218, 0.36);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.22s ease, transform 0.22s ease;
+  }
+
+  .cinema-cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+  }
+
+  .cinema-hero-note {
+    margin: 16px 0 0 !important;
+    font-size: 0.78rem !important;
+    color: rgba(235, 218, 238, 0.65) !important;
+  }
+
+  /* Todos os 5 quadros padronizados no mesmo modo escuro */
+  .section-view.cinema-std-band {
+    background:
+      radial-gradient(circle at 88% 12%, rgba(216, 150, 207, 0.12), transparent 44%),
+      linear-gradient(160deg, rgba(28, 8, 29, 0.94) 0%, rgba(44, 13, 42, 0.92) 100%) !important;
+    padding: 44px 24px 32px !important;
+    margin: 26px auto !important;
+    border-radius: 26px !important;
+    border: 1px solid rgba(226, 167, 218, 0.2) !important;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34) !important;
+  }
+
+  .section-view.cinema-std-band .home-card {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(226, 167, 218, 0.24) !important;
+    color: #f5e6f3 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26) !important;
+  }
+
+  .section-view.cinema-std-band .home-card h3,
+  .section-view.cinema-std-band .home-card strong {
+    color: #ffffff !important;
+  }
+
+  .section-view.cinema-std-band .home-card p {
+    color: rgba(242, 229, 244, 0.84) !important;
+  }
+
+  /* Cartões padronizados por cor (neutro, verde, amarelo, vermelho) */
+  .std-card-dark {
+    background: rgba(255, 255, 255, 0.065) !important;
+    border-color: rgba(226, 167, 218, 0.24) !important;
+  }
+
+  .std-card-green {
+    background: rgba(52, 211, 153, 0.14) !important;
+    border-color: rgba(110, 231, 183, 0.45) !important;
+  }
+
+  .std-card-yellow {
+    background: rgba(250, 204, 21, 0.14) !important;
+    border-color: rgba(253, 224, 71, 0.46) !important;
+  }
+
+  .std-card-red {
+    background: rgba(244, 63, 94, 0.16) !important;
+    border-color: rgba(255, 148, 166, 0.5) !important;
+  }
+
+  .section-view.cinema-std-band table,
+  .section-view.cinema-std-band th,
+  .section-view.cinema-std-band td {
+    border-color: rgba(226, 167, 218, 0.22) !important;
+  }
+
+  .section-view.cinema-std-band th {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+  }
+
+  body.cinema-all-dark footer {
+    color: rgba(242, 229, 244, 0.78) !important;
+    border-top-color: rgba(226, 167, 218, 0.18) !important;
+  }
+
+  @media (max-width: 860px) {
+    .section-view.cinema-std-band {
+      padding: 32px 14px 22px !important;
+      margin: 20px 0 !important;
+      border-radius: 20px !important;
+    }
+  }
+    /* ===== SOMBREADO AO PASSAR O MOUSE EM TODAS AS CAIXAS ===== */
+  .section-view .panel,
+  .section-view .home-card,
+  .section-view .rule-box,
+  .section-view .mini-card,
+  .section-view .std-card-dark,
+  .section-view .std-card-green,
+  .section-view .std-card-yellow,
+  .section-view .std-card-red,
+  .section-view [class*="card"],
+  .section-view [class*="box"],
+  .lens3d-stage,
+  .cinema-cta-card {
+    transition: transform 0.24s ease,
+                box-shadow 0.24s ease,
+                border-color 0.24s ease,
+                background-color 0.24s ease;
+  }
+
+  /* Sombreado nos painéis grandes (sem deslocar a posição dos vídeos) */
+  .section-view .panel:hover,
+  .lens3d-stage:hover,
+  .cinema-cta-card:hover {
+    box-shadow: 0 26px 58px rgba(0, 0, 0, 0.65),
+                0 0 34px rgba(226, 167, 218, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    border-color: rgba(226, 167, 218, 0.5) !important;
+  }
+
+  /* Sombreado forte + elevação em todas as caixas internas */
+  .section-view .home-card:hover,
+  .section-view .rule-box:hover,
+  .section-view .mini-card:hover,
+  .section-view .std-card-dark:hover,
+  .section-view [class*="card"]:hover,
+  .section-view [class*="box"]:hover {
+    position: relative;
+    z-index: 4;
+    transform: translateY(-5px);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72),
+                0 0 30px rgba(226, 167, 218, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    border-color: rgba(226, 167, 218, 0.7) !important;
+  }
+
+  /* Sombreado colorido nas caixas verdes, amarelas e vermelhas */
+  .section-view .std-card-green:hover {
+    position: relative;
+    z-index: 4;
+    transform: translateY(-5px);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72),
+                0 0 32px rgba(110, 231, 183, 0.44),
+                inset 0 1px 0 rgba(110, 231, 183, 0.32) !important;
+    border-color: rgba(110, 231, 183, 0.85) !important;
+  }
+
+  .section-view .std-card-yellow:hover {
+    position: relative;
+    z-index: 4;
+    transform: translateY(-5px);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72),
+                0 0 32px rgba(253, 224, 71, 0.4),
+                inset 0 1px 0 rgba(253, 224, 71, 0.32) !important;
+    border-color: rgba(253, 224, 71, 0.85) !important;
+  }
+
+  .section-view .std-card-red:hover {
+    position: relative;
+    z-index: 4;
+    transform: translateY(-5px);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72),
+                0 0 32px rgba(255, 148, 166, 0.46),
+                inset 0 1px 0 rgba(255, 148, 166, 0.34) !important;
+    border-color: rgba(255, 148, 166, 0.88) !important;
+  }
+
+  /* Mantém os vídeos estáveis ao passar o mouse */
+  .section-view [class*="video"]:hover {
+    transform: none !important;
+  }
 </style>
 </head>
 <body>
@@ -2260,6 +2547,139 @@
 
   document.getElementById("cinemaBackTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+  <script>
+(function () {
+  const sections = Array.from(document.querySelectorAll(".section-view"));
+  document.body.classList.add("cinema-all-dark");
+
+  /* 1. Padroniza TODOS os 5 quadros no modo escuro */
+  sections.forEach((sec) => {
+    sec.classList.add("cinema-band-dark", "cinema-std-band");
+  });
+
+  /* 2. Atualiza o cabeçalho com título intuitivo em fonte redonda e atalhos */
+  const heroCopy = document.querySelector(".cinema-hero-copy");
+  if (heroCopy) {
+    heroCopy.innerHTML = `
+      <span class="cinema-eyebrow"><span class="cinema-eyebrow-dot"></span> Guia Interativo · Uso Seguro</span>
+      <h1>Guia Fácil de<br><span class="cinema-title-accent">Lentes de Contato</span></h1>
+      <p class="cinema-hero-sub">Compare os 3 tipos em 3D, assista ao passo a passo em vídeo e cuide dos seus olhos com praticidade e segurança.</p>
+      <div class="cinema-chips">
+        <span class="cinema-chip">✦ 3 tipos em 3D</span>
+        <span class="cinema-chip">▶ Vídeos práticos</span>
+        <span class="cinema-chip">✓ Limpeza e alertas</span>
+      </div>
+      <div class="cinema-hero-actions">
+        <button type="button" class="cinema-cta" id="cinemaGoStart">Começar o guia ↓</button>
+        <button type="button" class="cinema-cta-secondary" id="cinemaGoVideos">Ir para vídeos ▶</button>
+      </div>
+      <p class="cinema-hero-note">Conteúdo educativo · Em caso de dor ou vermelhidão, consulte seu oftalmologista.</p>
+    `;
+
+    function goTo(sec) {
+      if (!sec) return;
+      const top = sec.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
+    const btnStart = document.getElementById("cinemaGoStart");
+    const btnVideos = document.getElementById("cinemaGoVideos");
+    if (btnStart) btnStart.addEventListener("click", () => goTo(sections[0]));
+    if (btnVideos) btnVideos.addEventListener("click", () => goTo(sections[2] || sections[0]));
+  }
+
+  /* 3. Conversor de cores: deixa verde, vermelho, amarelo e preto super visíveis no escuro */
+  function parseRgb(str) {
+    const m = str && str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+    if (!m) return null;
+    return {
+      r: Number(m[1]),
+      g: Number(m[2]),
+      b: Number(m[3]),
+      a: m[4] === undefined ? 1 : Number(m[4])
+    };
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+      else if (max === g) h = ((b - r) / d + 2) * 60;
+      else h = ((r - g) / d + 4) * 60;
+    }
+    return { h, s, l };
+  }
+
+  function getLum(r, g, b) {
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+
+  function standardizeVisuals() {
+    const skipBox = "button, button *, input, select, textarea, img, video, iframe, canvas, svg, svg *, .cinema-chapter-bar, .cinema-chapter-bar *, .lens3d-stage, .lens3d-stage *";
+
+    /* A. Padroniza caixas/cartões claros mantendo a cor de destaque (verde, amarelo, vermelho) */
+    document.querySelectorAll(".section-view.cinema-std-band *").forEach((el) => {
+      if (el.matches(skipBox)) return;
+      const bg = parseRgb(window.getComputedStyle(el).backgroundColor);
+      if (!bg || bg.a < 0.18) return;
+      const lum = getLum(bg.r, bg.g, bg.b);
+      if (lum > 0.45) {
+        const { h, s } = rgbToHsl(bg.r, bg.g, bg.b);
+        el.classList.remove("cinema-dark-surface", "cinema-dark-alert", "std-card-dark", "std-card-green", "std-card-yellow", "std-card-red");
+        if (s > 0.15 && (h >= 335 || h <= 18)) {
+          el.classList.add("std-card-red");
+        } else if (s > 0.15 && h > 18 && h <= 68) {
+          el.classList.add("std-card-yellow");
+        } else if (s > 0.15 && h > 68 && h <= 170) {
+          el.classList.add("std-card-green");
+        } else {
+          el.classList.add("std-card-dark");
+        }
+      }
+    });
+
+    /* B. Clareia qualquer fonte verde, vermelha, amarela, roxa ou preta que ficou escura */
+    document.querySelectorAll(".section-view.cinema-std-band *, footer, footer *").forEach((el) => {
+      if (el.matches(skipBox)) return;
+      const col = parseRgb(window.getComputedStyle(el).color);
+      if (!col || col.a < 0.1) return;
+      const lum = getLum(col.r, col.g, col.b);
+      if (lum < 0.68) {
+        const { h, s } = rgbToHsl(col.r, col.g, col.b);
+        let bright = "#efe4f3";
+
+        if (s < 0.18) {
+          bright = (el.matches("h1, h2, h3, h4, strong, b, th") || lum < 0.26) ? "#ffffff" : "#ebe0f0";
+        } else if (h >= 340 || h <= 16) {
+          bright = "#ff94a6"; /* vermelho bem visível */
+        } else if (h > 16 && h <= 68) {
+          bright = "#fde047"; /* amarelo bem visível */
+        } else if (h > 68 && h <= 170) {
+          bright = "#6ee7b7"; /* verde bem visível */
+        } else if (h > 170 && h <= 255) {
+          bright = "#7dd3fc"; /* azul bem visível */
+        } else {
+          bright = "#f0b8e8"; /* lilás bem visível */
+        }
+
+        el.style.setProperty("color", bright, "important");
+      }
+    });
+  }
+
+  standardizeVisuals();
+  setTimeout(standardizeVisuals, 180);
+
+  document.addEventListener("click", () => {
+    setTimeout(standardizeVisuals, 45);
   });
 })();
 </script>
