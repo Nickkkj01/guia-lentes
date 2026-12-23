@@ -7,6 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Guia prático de lentes de contato com modelo 3D interativo, vídeos passo a passo, limpeza e sinais de alerta." />
+<meta name="theme-color" content="#230821" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Guia Prático de Lentes de Contato" />
+<meta property="og:description" content="Compare tipos de lentes em 3D, veja como colocar e tirar em vídeo e confira a rotina segura de cuidados." />
+<meta property="og:url" content="https://nickkkj01.github.io/guia-lentes/" />
+<meta property="og:image" content="https://nickkkj01.github.io/guia-lentes/card-tipos.jpg.jpeg" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23230821'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e2a7da' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2338bdf8' fill-opacity='0.35' stroke='%237dd3fc' stroke-width='2.5'/%3E%3Ccircle cx='27' cy='27' r='3' fill='%23ffffff'/%3E%3C/svg%3E" />
 <style>
   :root {
     --bg: #f7f4f7;
@@ -1018,6 +1026,177 @@
       border-radius: 20px;
     }
   }
+  /* ===== MODO ESCURO NOS CAPÍTULOS 02 E 05 ===== */
+  .section-view.cinema-band-dark .panel {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(226, 167, 218, 0.2) !important;
+    outline: none !important;
+    color: rgba(245, 230, 243, 0.9) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34) !important;
+  }
+
+  .section-view.cinema-band-dark h2,
+  .section-view.cinema-band-dark h3,
+  .section-view.cinema-band-dark h4,
+  .section-view.cinema-band-dark strong,
+  .section-view.cinema-band-dark b {
+    color: #ffffff !important;
+  }
+
+  .section-view.cinema-band-dark p,
+  .section-view.cinema-band-dark li,
+  .section-view.cinema-band-dark small,
+  .section-view.cinema-band-dark td,
+  .section-view.cinema-band-dark dd,
+  .section-view.cinema-band-dark label {
+    color: rgba(245, 230, 243, 0.84) !important;
+  }
+
+  .section-view.cinema-band-dark input {
+    background: rgba(11, 2, 12, 0.55) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(226, 167, 218, 0.32) !important;
+  }
+
+  .section-view.cinema-band-dark input::placeholder {
+    color: rgba(245, 230, 243, 0.52) !important;
+  }
+
+  .section-view.cinema-band-dark button {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f5e6f3 !important;
+    border: 1px solid rgba(226, 167, 218, 0.24) !important;
+    box-shadow: none !important;
+  }
+
+  .section-view.cinema-band-dark button:hover {
+    background: rgba(226, 167, 218, 0.2) !important;
+    border-color: rgba(226, 167, 218, 0.55) !important;
+  }
+
+  .section-view.cinema-band-dark button.active,
+  .section-view.cinema-band-dark button[aria-pressed="true"],
+  .section-view.cinema-band-dark button[aria-selected="true"] {
+    background: linear-gradient(135deg, #e2a7da 0%, #c084fc 100%) !important;
+    color: #1b0619 !important;
+    border-color: transparent !important;
+  }
+
+  .section-view.cinema-band-dark button.active *,
+  .section-view.cinema-band-dark button[aria-pressed="true"] *,
+  .section-view.cinema-band-dark button[aria-selected="true"] * {
+    color: #1b0619 !important;
+  }
+
+  .section-view.cinema-band-dark .mini-card,
+  .section-view.cinema-band-dark .rule-box,
+  .section-view.cinema-band-dark .cinema-dark-surface {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(226, 167, 218, 0.2) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  .section-view.cinema-band-dark .cinema-dark-alert {
+    background: rgba(244, 63, 94, 0.14) !important;
+    border-color: rgba(251, 113, 133, 0.42) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24) !important;
+  }
+
+  /* ===== BLOCO FINAL DE AÇÃO (CTA) ===== */
+  .cinema-cta-section {
+    max-width: 1060px;
+    margin: 24px auto 44px;
+    padding: 0 16px;
+  }
+
+  .cinema-cta-card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 46px 28px;
+    border-radius: 26px;
+    color: #ffffff;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(226, 167, 218, 0.24), transparent 50%),
+      linear-gradient(145deg, #120413 0%, #310e2e 55%, #5e1d55 100%);
+    border: 1px solid rgba(226, 167, 218, 0.28);
+    box-shadow: 0 24px 56px rgba(27, 6, 25, 0.24);
+  }
+
+  .cinema-cta-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e2a7da;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(226, 167, 218, 0.28);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .cinema-cta-card h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    line-height: 1.15;
+    color: #ffffff;
+  }
+
+  .cinema-cta-card p {
+    margin: 0 auto 26px;
+    max-width: 52ch;
+    font-size: 0.98rem;
+    color: rgba(245, 230, 243, 0.84);
+  }
+
+  .cinema-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .cinema-btn-wa,
+  .cinema-btn-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  }
+
+  .cinema-btn-wa {
+    background: #ffffff;
+    color: #2b0928;
+    border: 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  .cinema-btn-wa:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(226, 167, 218, 0.32);
+  }
+
+  .cinema-btn-top {
+    background: rgba(255, 255, 255, 0.09);
+    color: #f5e6f3;
+    border: 1px solid rgba(226, 167, 218, 0.34);
+  }
+
+  .cinema-btn-top:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+  }
 </style>
 </head>
 <body>
@@ -2020,6 +2199,68 @@
 
     sections.forEach((sec) => obs.observe(sec));
   }
+})();
+</script>
+  <script>
+(function () {
+  /* TROQUE PELO WHATSAPP DA LOJA (55 + DDD + número, só dígitos) */
+  const WHATSAPP_NUMERO = "5511999999999";
+  const WHATSAPP_MENSAGEM = "Olá! Vi o Guia de Lentes de Contato e estou com uma dúvida sobre minhas lentes.";
+
+  /* 1. Adapta automaticamente caixas claras dentro dos capítulos escuros (02 e 05) */
+  function adaptDarkBands() {
+    document.querySelectorAll(".section-view.cinema-band-dark .panel *").forEach((el) => {
+      if (el.matches("button, button *, input, select, textarea, .cinema-chapter-bar, .cinema-chapter-bar *")) return;
+      const bg = window.getComputedStyle(el).backgroundColor;
+      const m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!m) return;
+      const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
+      const a = m[4] === undefined ? 1 : Number(m[4]);
+      if (a > 0.3 && r > 190 && g > 175 && b > 175) {
+        if (r - b > 22 && r - g > 12) {
+          el.classList.add("cinema-dark-alert");
+        } else {
+          el.classList.add("cinema-dark-surface");
+        }
+      }
+    });
+  }
+
+  adaptDarkBands();
+  document.querySelectorAll(".section-view.cinema-band-dark").forEach((band) => {
+    band.addEventListener("click", () => setTimeout(adaptDarkBands, 30));
+  });
+
+  /* 2. Insere o bloco final de ação (CTA) antes do rodapé */
+  const sections = document.querySelectorAll(".section-view");
+  const lastSec = sections[sections.length - 1];
+  if (!lastSec) return;
+
+  const waLink = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(WHATSAPP_MENSAGEM)}`;
+  const ctaWrap = document.createElement("section");
+  ctaWrap.className = "cinema-cta-section";
+  ctaWrap.innerHTML = `
+    <div class="cinema-cta-card">
+      <span class="cinema-cta-badge">Atendimento &amp; Adaptação</span>
+      <h2>Ficou com alguma dúvida sobre suas lentes?</h2>
+      <p>Se precisar de orientação sobre adaptação, limpeza ou troca das lentes, fale direto com a nossa equipe pelo WhatsApp.</p>
+      <div class="cinema-cta-actions">
+        <a class="cinema-btn-wa" href="${waLink}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        <button type="button" class="cinema-btn-top" id="cinemaBackTop">Voltar ao topo ↑</button>
+      </div>
+    </div>
+  `;
+
+  const footer = document.querySelector("footer");
+  if (footer && footer.parentNode) {
+    footer.parentNode.insertBefore(ctaWrap, footer);
+  } else {
+    lastSec.parentNode.insertBefore(ctaWrap, lastSec.nextSibling);
+  }
+
+  document.getElementById("cinemaBackTop").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 })();
 </script>
 </body>
