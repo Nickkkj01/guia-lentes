@@ -633,6 +633,63 @@
     border-radius: 999px;
     pointer-events: none;
   }
+  /* ===== CARTÕES 3D, BRILHO E ANIMAÇÕES DE ROLAGEM ===== */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #e2a7da 0%, #8b2e7e 55%, #5e1d55 100%);
+    box-shadow: 0 0 10px rgba(226, 167, 218, 0.75);
+    z-index: 999;
+    pointer-events: none;
+    transition: width 0.08s linear;
+  }
+
+  .home-card,
+  .rule-box {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .home-card::after,
+  .rule-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(226, 167, 218, 0.34),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .home-card:hover::after,
+  .rule-box:hover::after {
+    opacity: 1;
+  }
+
+  .tilt-active {
+    transition: transform 0.08s ease-out, box-shadow 0.2s ease, border-color 0.2s ease !important;
+  }
+
+  .reveal-el {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-el.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 </style>
 </head>
 <body>
@@ -1366,6 +1423,88 @@
     renderer.render(scene, camera);
   }
   animate();
+})();
+</script>
+  <script>
+(function () {
+  /* 1. Barra de progresso de leitura no topo */
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  document.body.appendChild(bar);
+
+  function updateBar() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    bar.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", updateBar, { passive: true });
+  window.addEventListener("resize", updateBar);
+  updateBar();
+
+  /* 2. Inclinação 3D e brilho seguindo o mouse nos cartões */
+  document.querySelectorAll(".home-card, .rule-box").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -12;
+      const ry = ((x / rect.width) - 0.5) * 12;
+
+      card.classList.add("tilt-active");
+      card.style.setProperty("--mx", x + "px");
+      card.style.setProperty("--my", y + "px");
+      card.style.transform = `perspective(850px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("tilt-active");
+      card.style.transform = "";
+    });
+  });
+
+  /* 3. Entrada suave em cascata ao rolar a página */
+  if ("IntersectionObserver" in window) {
+    const targets = document.querySelectorAll(".panel, .home-card, .rule-box, .mini-card");
+    targets.forEach((el, idx) => {
+      el.classList.add("reveal-el");
+      el.style.transitionDelay = ((idx % 4) * 55) + "ms";
+    });
+
+    function showEl(el) {
+      if (el.classList.contains("is-visible")) return;
+      el.classList.add("is-visible");
+      setTimeout(() => {
+        el.style.transitionDelay = "";
+        el.classList.remove("reveal-el", "is-visible");
+      }, 800);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          showEl(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    targets.forEach((el) => io.observe(el));
+
+    document.addEventListener("click", () => {
+      setTimeout(() => {
+        updateBar();
+        document.querySelectorAll(".section-view.active .reveal-el").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.98) {
+            showEl(el);
+            io.unobserve(el);
+          }
+        });
+      }, 80);
+    });
+  }
 })();
 </script>
 </body>
