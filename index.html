@@ -713,6 +713,311 @@
     box-shadow: 0 24px 44px rgba(94, 29, 85, 0.28), 0 0 0 1px rgba(139, 46, 126, 0.45);
     z-index: 5;
   }
+  /* ===== MODO CINEMA EM CASCATA ===== */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .scroll-progress {
+    z-index: 1002 !important;
+  }
+
+  /* Barra fixa minimalista no topo */
+  .cinema-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(15, 4, 15, 0.76);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .cinema-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .cinema-brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #e2a7da);
+    box-shadow: 0 0 12px rgba(226, 167, 218, 0.9);
+  }
+
+  .cinema-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cinema-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cinema-links button {
+    border: 0;
+    background: transparent;
+    color: rgba(245, 230, 243, 0.72);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+
+  .cinema-links button:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .cinema-links button.is-current {
+    color: #ffffff;
+    background: rgba(226, 167, 218, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(226, 167, 218, 0.45);
+  }
+
+  /* Abertura em tela cheia estilo cinema */
+  .hero-header.cinema-hero {
+    position: relative;
+    min-height: 94vh;
+    padding: 96px 24px 64px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 76% 42%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
+      radial-gradient(circle at 18% 20%, rgba(216, 150, 207, 0.22) 0%, transparent 46%),
+      linear-gradient(155deg, #0b020c 0%, #230821 48%, #471440 100%) !important;
+    border-bottom: 1px solid rgba(226, 167, 218, 0.18);
+  }
+
+  .hero-header.cinema-hero::before {
+    content: "LENTES";
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(6rem, 21vw, 18rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: rgba(255, 255, 255, 0.035);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .cinema-hero-grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 36px;
+  }
+
+  .cinema-hero-copy {
+    text-align: left;
+  }
+
+  .cinema-hero-copy h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px !important;
+  }
+
+  .cinema-hero-copy p {
+    font-size: 1.04rem;
+    color: rgba(245, 230, 243, 0.84) !important;
+    max-width: 48ch;
+  }
+
+  .cinema-cta {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 167, 218, 0.5);
+    background: linear-gradient(135deg, #ffffff 0%, #f5e6f3 100%);
+    color: #2b0928;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .cinema-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(226, 167, 218, 0.3);
+  }
+
+  /* Lente 3D integrada sem cara de caixa fechada */
+  .hero-header.cinema-hero .lens3d-stage {
+    margin: 0 !important;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(226, 167, 218, 0.22) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+  }
+
+  .hero-header.cinema-hero .lens3d-canvas {
+    height: 310px !important;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.14), rgba(11, 2, 12, 0.45)) !important;
+  }
+
+  /* Aviso "Role para explorar" com desfoque na rolagem */
+  .cinema-scroll-cue {
+    position: absolute;
+    right: 28px;
+    bottom: 24px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245, 230, 243, 0.76);
+    pointer-events: none;
+    transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .cinema-old-nav-hidden {
+    display: none !important;
+  }
+
+  /* Todas as seções visíveis em cascata editorial */
+  .section-view,
+  .section-view[hidden] {
+    display: block !important;
+    visibility: visible !important;
+    padding: 46px 0 26px;
+    scroll-margin-top: 74px;
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .section-view.cinema-pending {
+    opacity: 0;
+    transform: translateY(34px);
+    filter: blur(8px);
+  }
+
+  .section-view.cinema-shown {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* Marcador numerado de cada capítulo */
+  .cinema-chapter-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .cinema-chapter-num {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5e1d55;
+    background: rgba(94, 29, 85, 0.1);
+    border: 1px solid rgba(94, 29, 85, 0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .cinema-chapter-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(94, 29, 85, 0.35), transparent);
+  }
+
+  /* Destaque escuro alternado em capítulos pares para quebrar monotonia */
+  .section-view.cinema-band-dark {
+    background: radial-gradient(circle at 85% 15%, rgba(216, 150, 207, 0.16), transparent 45%),
+                linear-gradient(160deg, #160516 0%, #2c0d29 100%);
+    padding: 54px 20px 38px;
+    margin: 28px -20px;
+    border-radius: 26px;
+    box-shadow: 0 24px 60px rgba(22, 5, 22, 0.2);
+  }
+
+  .section-view.cinema-band-dark .cinema-chapter-num {
+    color: #f5e6f3;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(226, 167, 218, 0.32);
+  }
+
+  .section-view.cinema-band-dark .cinema-chapter-line {
+    background: linear-gradient(90deg, rgba(226, 167, 218, 0.45), transparent);
+  }
+
+  @media (max-width: 860px) {
+    .cinema-nav {
+      padding: 0 14px;
+    }
+    .cinema-brand span:last-child {
+      display: none;
+    }
+    .hero-header.cinema-hero {
+      min-height: auto;
+      padding: 86px 16px 56px !important;
+    }
+    .cinema-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hero-header.cinema-hero .lens3d-canvas {
+      height: 245px !important;
+    }
+    .cinema-scroll-cue {
+      right: 16px;
+      bottom: 14px;
+    }
+    .section-view.cinema-band-dark {
+      margin: 24px 0;
+      padding: 36px 14px 22px;
+      border-radius: 20px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1548,6 +1853,172 @@
         });
       }, 80);
     });
+  }
+})();
+</script>
+  <script>
+(function () {
+  const header = document.querySelector(".hero-header");
+  const sections = Array.from(document.querySelectorAll(".section-view"));
+  if (!header || !sections.length) return;
+
+  const DEFAULT_LABELS = [
+    "Início",
+    "Tipos de lente",
+    "Colocar e tirar",
+    "Limpeza",
+    "Sinais de alerta"
+  ];
+
+  /* 1. Esconde o menu/carrossel antigo dentro do cabeçalho sem afetar o título */
+  header.querySelectorAll("nav, [class*='nav'], [class*='menu'], [class*='carousel'], [class*='tab']").forEach((el) => {
+    if (!el.querySelector("h1") && !el.closest(".lens3d-stage")) {
+      el.classList.add("cinema-old-nav-hidden");
+    }
+  });
+  header.querySelectorAll("button").forEach((btn) => {
+    if (!btn.closest(".lens3d-stage") && !btn.classList.contains("cinema-cta")) {
+      btn.classList.add("cinema-old-nav-hidden");
+    }
+  });
+
+  /* 2. Monta a abertura em tela cheia com a lente 3D ao lado do título */
+  header.classList.add("cinema-hero");
+  const grid = document.createElement("div");
+  grid.className = "cinema-hero-grid";
+
+  const copyCol = document.createElement("div");
+  copyCol.className = "cinema-hero-copy";
+
+  while (header.firstChild) {
+    copyCol.appendChild(header.firstChild);
+  }
+
+  const cta = document.createElement("button");
+  cta.type = "button";
+  cta.className = "cinema-cta";
+  cta.innerHTML = "Explorar guia completo <span>↓</span>";
+  cta.addEventListener("click", () => scrollToSection(sections[0]));
+  copyCol.appendChild(cta);
+  grid.appendChild(copyCol);
+
+  const lensStage = document.querySelector(".lens3d-stage");
+  if (lensStage) {
+    const stageCol = document.createElement("div");
+    stageCol.appendChild(lensStage);
+    grid.appendChild(stageCol);
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 150);
+  }
+
+  header.appendChild(grid);
+
+  const cue = document.createElement("div");
+  cue.className = "cinema-scroll-cue";
+  cue.textContent = "Role para explorar ↓";
+  header.appendChild(cue);
+
+  /* 3. Cria a barra fixa minimalista de cinema no topo */
+  const nav = document.createElement("nav");
+  nav.className = "cinema-nav";
+  nav.setAttribute("aria-label", "Navegação principal");
+
+  const brand = document.createElement("a");
+  brand.className = "cinema-brand";
+  brand.innerHTML = '<span class="cinema-brand-dot"></span><span>Guia de Lentes</span>';
+  brand.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  const linksWrap = document.createElement("div");
+  linksWrap.className = "cinema-links";
+
+  const navBtns = sections.map((sec, idx) => {
+    const heading = sec.querySelector("h2, h1");
+    const shortLabel = DEFAULT_LABELS[idx] || (heading ? heading.textContent.trim().slice(0, 18) : `Parte ${idx + 1}`);
+
+    /* Adiciona barra numerada de capítulo + ritmo claro/escuro */
+    const bar = document.createElement("div");
+    bar.className = "cinema-chapter-bar";
+    bar.innerHTML = `<span class="cinema-chapter-num">0${idx + 1} · ${shortLabel}</span><span class="cinema-chapter-line"></span>`;
+    sec.insertBefore(bar, sec.firstChild);
+
+    if (idx === 1 || idx === 4) {
+      sec.classList.add("cinema-band-dark");
+    }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = shortLabel;
+    if (idx === 0) btn.classList.add("is-current");
+    btn.addEventListener("click", () => {
+      if (idx === 0) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        scrollToSection(sec);
+      }
+    });
+    linksWrap.appendChild(btn);
+    return btn;
+  });
+
+  nav.appendChild(brand);
+  nav.appendChild(linksWrap);
+  document.body.insertBefore(nav, document.body.firstChild);
+
+  function scrollToSection(sec) {
+    const top = sec.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  /* 4. Faz os 4 cartões da seção Início rolarem suavemente até o capítulo correspondente */
+  document.querySelectorAll(".home-card").forEach((card, cardIdx) => {
+    card.addEventListener("click", () => {
+      setTimeout(() => {
+        const activeSec = document.querySelector(".section-view.active");
+        const target = (activeSec && activeSec !== sections[0])
+          ? activeSec
+          : sections[cardIdx + 1];
+        if (target) scrollToSection(target);
+      }, 30);
+    });
+  });
+
+  /* 5. Desfoque do "Role para explorar" + destaque automático no menu conforme rola */
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY || 0;
+    const p = Math.min(1, y / 220);
+    cue.style.opacity = String(1 - p);
+    cue.style.filter = `blur(${(p * 6).toFixed(1)}px)`;
+    cue.style.transform = `translateY(${(-p * 12).toFixed(1)}px)`;
+
+    let currentIdx = 0;
+    sections.forEach((sec, idx) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.42) {
+        currentIdx = idx;
+      }
+    });
+    navBtns.forEach((b, idx) => b.classList.toggle("is-current", idx === currentIdx));
+  }, { passive: true });
+
+  /* 6. Entrada cinematográfica saindo do desfoque ao rolar */
+  if ("IntersectionObserver" in window) {
+    sections.forEach((sec, idx) => {
+      if (idx > 0) sec.classList.add("cinema-pending");
+    });
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("cinema-pending");
+          entry.target.classList.add("cinema-shown");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    sections.forEach((sec) => obs.observe(sec));
   }
 })();
 </script>
