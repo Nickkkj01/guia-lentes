@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Guia Prático de Lentes de Contato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #f7f4f7;
@@ -31,27 +34,32 @@
 
   * { box-sizing: border-box; }
 
-  body {
+  bbody {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.6;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: #f5eff6;
+    background-image:
+      radial-gradient(at 8% 12%, rgba(216, 150, 207, 0.34) 0px, transparent 48%),
+      radial-gradient(at 92% 18%, rgba(94, 29, 85, 0.14) 0px, transparent 46%),
+      radial-gradient(at 85% 88%, rgba(226, 167, 218, 0.28) 0px, transparent 50%),
+      radial-gradient(rgba(94, 29, 85, 0.07) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* ===== TOPO + MENU-CARROSSEL ANIMADO ===== */
   .hero-header {
-    background: linear-gradient(135deg, #240a21 0%, #42143c 60%, #5e1d55 100%);
-    color: #fff;
-    padding: 20px 16px 24px;
-    box-shadow: 0 6px 24px rgba(36, 10, 33, 0.28);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
+   background:
+      radial-gradient(circle at 18% 0%, rgba(216, 150, 207, 0.26) 0%, transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(155, 58, 142, 0.35) 0%, transparent 50%),
+      linear-gradient(135deg, #1b0619 0%, #3a1035 52%, #5e1d55 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
   .hero-top {
     max-width: 1040px;
@@ -190,14 +198,16 @@
   }
 
   .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-    box-shadow: 0 8px 26px rgba(36, 10, 33, 0.05);
-    margin-bottom: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    outline: 1px solid rgba(94, 29, 85, 0.13);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 12px 34px rgba(52, 14, 47, 0.07);
+    margin-bottom: 20px;
   }
-
   .panel h1, .panel h2 {
     margin: 0 0 8px;
     font-size: clamp(1.3rem, 2.6vw, 1.65rem);
@@ -219,19 +229,20 @@
 
   .home-card {
     text-align: left;
-    border: 1px solid var(--border);
-    background: var(--surface-alt);
-    border-radius: 12px;
+    border: 1px solid rgba(94, 29, 85, 0.14);
+    background: #ffffff;
+    border-radius: 15px;
     padding: 16px;
     cursor: pointer;
     font: inherit;
-    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 14px rgba(52, 14, 47, 0.04);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   .home-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(94, 29, 85, 0.14);
+    border-color: #8b2e7e;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(94, 29, 85, 0.16);
   }
 
   .home-card .tag {
