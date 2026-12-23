@@ -1508,6 +1508,276 @@
       grid-template-columns: 1fr !important;
     }
   }
+    /* ===== OTIMIZAÇÃO COMPLETA PARA CELULAR ===== */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  @media (max-width: 768px) {
+    /* Barra fixa superior mais compacta e fácil de rolar */
+    .cinema-nav {
+      height: 54px !important;
+      padding: 0 10px !important;
+      gap: 8px !important;
+    }
+
+    .cinema-links {
+      gap: 4px !important;
+      padding-right: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cinema-links button {
+      font-size: 0.8rem !important;
+      padding: 8px 12px !important;
+      min-height: 36px;
+    }
+
+    /* Abertura (Hero) centralizada e sem sobreposição */
+    .hero-header.cinema-hero {
+      padding: 76px 14px 36px !important;
+      min-height: auto !important;
+    }
+
+    .hero-header.cinema-hero::before {
+      font-size: 26vw !important;
+      top: 38% !important;
+    }
+
+    .cinema-hero-grid {
+      gap: 22px !important;
+    }
+
+    .cinema-hero-copy {
+      text-align: center !important;
+    }
+
+    .cinema-eyebrow {
+      font-size: 0.72rem !important;
+      padding: 5px 12px !important;
+      margin-bottom: 12px !important;
+    }
+
+    .cinema-hero-copy h1 {
+      font-size: clamp(1.95rem, 8.2vw, 2.55rem) !important;
+      line-height: 1.1 !important;
+      margin-bottom: 12px !important;
+    }
+
+    .cinema-hero-sub {
+      font-size: 0.96rem !important;
+      line-height: 1.5 !important;
+      margin: 0 auto 16px !important;
+    }
+
+    .cinema-chips {
+      justify-content: center !important;
+      gap: 6px !important;
+      margin-bottom: 18px !important;
+    }
+
+    .cinema-chip {
+      font-size: 0.77rem !important;
+      padding: 5px 11px !important;
+    }
+
+    .cinema-hero-actions {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      width: 100%;
+    }
+
+    .cinema-cta,
+    .cinema-cta-secondary {
+      width: 100% !important;
+      justify-content: center !important;
+      min-height: 46px !important;
+      padding: 12px 18px !important;
+      font-size: 0.94rem !important;
+      box-sizing: border-box;
+    }
+
+    .cinema-hero-note {
+      font-size: 0.75rem !important;
+      line-height: 1.4 !important;
+      margin-top: 12px !important;
+    }
+
+    .cinema-scroll-cue {
+      display: none !important;
+    }
+
+    /* Visor 3D com os 3 botões alinhados na mesma linha */
+    .hero-header.cinema-hero .lens3d-stage {
+      padding: 14px !important;
+      border-radius: 18px !important;
+    }
+
+    .lens3d-top {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      text-align: left;
+      gap: 10px !important;
+    }
+
+    .lens3d-top strong {
+      font-size: 1rem !important;
+    }
+
+    .lens3d-top small {
+      font-size: 0.8rem !important;
+      line-height: 1.35;
+    }
+
+    .lens3d-btns {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      width: 100%;
+    }
+
+    .lens3d-btns button {
+      width: 100%;
+      padding: 9px 4px !important;
+      min-height: 40px;
+      font-size: 0.78rem !important;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .hero-header.cinema-hero .lens3d-canvas {
+      height: 225px !important;
+    }
+
+    /* Capítulos e painéis com espaçamento equilibrado */
+    .section-view.cinema-std-band {
+      padding: 24px 12px 18px !important;
+      margin: 16px 8px !important;
+      border-radius: 20px !important;
+      scroll-margin-top: 62px !important;
+    }
+
+    .cinema-chapter-bar {
+      margin-bottom: 14px !important;
+      gap: 10px !important;
+    }
+
+    .cinema-chapter-num {
+      font-size: 0.72rem !important;
+      padding: 4px 10px !important;
+    }
+
+    .section-view.cinema-std-band .panel {
+      padding: 16px 14px !important;
+      border-radius: 16px !important;
+    }
+
+    .section-view.cinema-std-band h2 {
+      font-size: clamp(1.32rem, 5.6vw, 1.65rem) !important;
+      line-height: 1.2 !important;
+      overflow-wrap: break-word;
+    }
+
+    .section-view.cinema-std-band h3 {
+      font-size: 1.06rem !important;
+      line-height: 1.28 !important;
+    }
+
+    .section-view.cinema-std-band p,
+    .section-view.cinema-std-band li {
+      font-size: 0.94rem !important;
+      line-height: 1.58 !important;
+      overflow-wrap: break-word;
+    }
+
+    .section-view.cinema-std-band ul,
+    .section-view.cinema-std-band ol {
+      padding-left: 18px !important;
+    }
+
+    /* Botões internos das abas (tipos de lente, vídeos, alertas) */
+    .section-view.cinema-std-band button {
+      min-height: 42px;
+      padding: 10px 14px !important;
+      font-size: 0.86rem !important;
+    }
+
+    /* Cartões, vídeos e tabelas sem estourar a tela */
+    .home-grid {
+      gap: 14px !important;
+    }
+
+    .section-view iframe,
+    .section-view video {
+      max-width: 100% !important;
+      border-radius: 12px;
+    }
+
+    .section-view table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 0.86rem !important;
+    }
+
+    .section-view th,
+    .section-view td {
+      padding: 9px 10px !important;
+    }
+
+    /* Bloco final de WhatsApp alinhado em pilha */
+    .cinema-cta-section {
+      margin: 18px auto 32px !important;
+      padding: 0 8px !important;
+    }
+
+    .cinema-cta-card {
+      padding: 30px 18px !important;
+      border-radius: 20px !important;
+    }
+
+    .cinema-cta-card h2 {
+      font-size: 1.42rem !important;
+    }
+
+    .cinema-cta-card p {
+      font-size: 0.93rem !important;
+      margin-bottom: 20px !important;
+    }
+
+    .cinema-cta-actions {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+
+    .cinema-btn-wa,
+    .cinema-btn-top {
+      width: 100% !important;
+      min-height: 46px !important;
+      box-sizing: border-box;
+    }
+  }
+
+  /* Evita que caixas fiquem travadas "levantadas" após o toque no celular */
+  @media (hover: none) {
+    .section-view .home-card:hover,
+    .section-view .rule-box:hover,
+    .section-view .mini-card:hover,
+    .section-view .std-card-dark:hover,
+    .section-view .std-card-green:hover,
+    .section-view .std-card-yellow:hover,
+    .section-view .std-card-red:hover,
+    .section-view [class*="card"]:hover,
+    .section-view [class*="box"]:hover {
+      transform: none !important;
+    }
+  }
 </style>
 </head>
 <body>
