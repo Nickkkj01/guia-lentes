@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guia Prático de Lentes de Contato</title>
+<style>
+  :root {
+    --bg: #f7f4f7;
+    --surface: #ffffff;
+    --surface-alt: #fbf9fb;
+    --header-bg: #2a0d26;
+    --header-card: #3f1439;
+    --text: #1f121d;
+    --muted: #5a4857;
+    --accent: #5e1d55;
+    --accent-light: #d896cf;
+    --accent-soft: #f5e6f3;
+    --border: #e5d6e3;
+    --warn-bg: #fff7e0;
+    --warn-border: #e5b84b;
+    --warn-text: #6b4506;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --danger-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+    --ok-text: #065f46;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== TOPO + MENU-CARROSSEL ANIMADO ===== */
+  .hero-header {
+    background: linear-gradient(135deg, #240a21 0%, #42143c 60%, #5e1d55 100%);
+    color: #fff;
+    padding: 20px 16px 24px;
+    box-shadow: 0 6px 24px rgba(36, 10, 33, 0.28);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .hero-top {
+    max-width: 1040px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    box-shadow: 0 0 10px var(--accent-light);
+  }
+
+  .hero-hint {
+    font-size: 0.82rem;
+    color: #e6d5e4;
+  }
+
+  .carousel-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .carousel-stage {
+    position: relative;
+    width: 100%;
+    height: 70px;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .nav-pill {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 195px;
+    height: 48px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    background: rgba(54, 16, 49, 0.85);
+    color: #e6d5e4;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease,
+                background 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease,
+                box-shadow 0.35s ease;
+  }
+
+  .nav-pill:hover {
+    border-color: rgba(216, 150, 207, 0.7);
+    color: #fff;
+  }
+
+  .nav-pill.is-center {
+    background: #5e1d55;
+    border-color: var(--accent-light);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(216, 150, 207, 0.35);
+  }
+
+  .c-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(36, 10, 33, 0.85);
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .c-arrow:hover {
+    border-color: var(--accent-light);
+    color: var(--accent-light);
+  }
+
+  .c-prev { left: 0; }
+  .c-next { right: 0; }
+
+  /* ===== CONTEÚDO PRINCIPAL ===== */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 24px auto 40px;
+    padding: 0 16px;
+  }
+
+  .section-view {
+    display: none;
+    animation: fadeSlide 0.28s ease;
+  }
+
+  .section-view.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 8px 26px rgba(36, 10, 33, 0.05);
+    margin-bottom: 18px;
+  }
+
+  .panel h1, .panel h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+  }
+
+  .lead {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  /* ===== INÍCIO ===== */
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .home-card {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .home-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(94, 29, 85, 0.14);
+  }
+
+  .home-card .tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .home-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+
+  .home-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .home-card-img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 10px;
+    display: block;
+    border: 1px solid var(--border);
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .rule-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+
+  /* ===== CONTROLES REUTILIZÁVEIS ===== */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip-btn {
+    border: 1px solid #d4c3d2;
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chip-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .search-input {
+    min-width: 220px;
+    flex: 1 1 220px;
+    max-width: 320px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid #d4c3d2;
+    font: inherit;
+    background: var(--surface);
+  }
+
+  .split-layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 740px) {
+    .split-layout { grid-template-columns: 1fr; }
+  }
+
+  .list-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .list-btn {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    border-radius: 11px;
+    padding: 11px 13px;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .list-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .list-btn strong { display: block; font-size: 0.95rem; }
+  .list-btn small { color: var(--muted); font-size: 0.82rem; }
+
+  .detail-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: var(--surface-alt);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .spec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .spec-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  /* ===== VÍDEO ===== */
+  .player-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #240a21;
+    margin-top: 10px;
+  }
+
+  .player-box iframe { width: 100%; height: 100%; border: 0; }
+
+  .tip-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    border-left: 4px solid var(--accent);
+    font-size: 0.92rem;
+  }
+
+  /* ===== SUB-PAINÉIS (LIMPEZA & SINAIS) ===== */
+  .sub-pane {
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--surface-alt);
+  }
+
+  .sub-pane.active { display: block; }
+
+  .steps-list { margin: 0; padding-left: 20px; }
+  .steps-list li { margin-bottom: 8px; }
+
+  .check-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  .check-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  .progress-txt {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+
+  .mini-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .mini-card strong { display: block; margin-bottom: 4px; }
+
+  .pill-no {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .pill-ok {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  /* ===== TRIAGEM SINAIS ===== */
+  .sym-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .triage-box {
+    border-radius: 12px;
+    padding: 14px;
+    border-left: 5px solid var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    font-size: 0.93rem;
+  }
+
+  .triage-box.warn {
+    border-left-color: var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  .triage-box.urgent {
+    border-left-color: var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger-text);
+  }
+
+  .alert-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    font-size: 0.88rem;
+    color: var(--warn-text);
+  }
+
+  /* ===== RODAPÉ ===== */
+  footer {
+    background: #240a21;
+    color: #e6d5e4;
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: #ffffff; }
+</style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="hero-top">
+    <div class="brand"><span class="brand-dot"></span> Guia Prático de Lentes de Contato</div>
+    <div class="hero-hint">Clique em qualquer aba para trazê-la ao centro</div>
+  </div>
+  <div class="carousel-shell">
+    <button class="c-arrow c-prev" id="navPrev" type="button" aria-label="Aba anterior">&#8249;</button>
+    <div class="carousel-stage" id="navStage" role="tablist" aria-label="Navegação principal"></div>
+    <button class="c-arrow c-next" id="navNext" type="button" aria-label="Próxima aba">&#8250;</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. INÍCIO -->
+  <section id="sec-inicio" class="section-view active">
+    <div class="panel">
+      <h1>Guia Completo de Lentes de Contato</h1>
+      <p class="lead">Escolha, colocação, higiene diária e sinais de alerta reunidos em ferramentas interativas. Selecione qualquer seção abaixo ou use o menu-carrossel no topo.</p>
+
+      <div class="home-grid">
+        <button class="home-card" type="button" data-go="1">
+          <span class="tag">Escolha</span>
+          <h3>Tipos de lente</h3>
+          <img class="home-card-img" src="card-tipos.jpg.jpeg" alt="Tipos de lente de contato" />
+        </button>
+        <button class="home-card" type="button" data-go="2">
+          <span class="tag">Prática</span>
+          <h3>Como colocar e tirar</h3>
+          <img class="home-card-img" src="card-colocar.jpg.jpeg" alt="Como colocar e tirar lentes de contato" />
+        </button>
+        <button class="home-card" type="button" data-go="3">
+          <span class="tag">Higiene</span>
+          <h3>Limpeza</h3>
+          <img class="home-card-img" src="card-limpeza.jpg.jpeg" alt="Limpeza e conservação de lentes" />
+        </button>
+        <button class="home-card" type="button" data-go="4">
+          <span class="tag">Segurança</span>
+          <h3>Sinais de alerta</h3>
+          <img class="home-card-img" src="card-sinais.jpg.jpeg" alt="Sinais de alerta no uso de lentes" />
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>3 Regras de Ouro</h2>
+      <div class="rules-grid">
+        <div class="rule-box"><strong>Higiene antes de tudo:</strong> lave as mãos com sabonete neutro e seque com toalha sem fiapos antes de tocar nas lentes.</div>
+        <div class="rule-box"><strong>Água nunca:</strong> evite torneira, chuveiro, piscina, mar ou soro fisiológico comum para limpar ou guardar.</div>
+        <div class="rule-box"><strong>Na dúvida, tire:</strong> dor, vermelhidão persistente ou visão embaçada pedem óculos e avaliação com oftalmologista.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TIPOS DE LENTE -->
+  <section id="sec-tipos" class="section-view">
+    <div class="panel">
+      <h2>Explorador Interativo de Tipos de Lentes</h2>
+      <p class="lead">Filtre por categoria ou busque por condição (ex.: astigmatismo, ceratocone, presbiopia).</p>
+
+      <div class="controls">
+        <div class="pill-group" id="lensFilters">
+          <button class="chip-btn active" type="button" data-filter="all">Todas</button>
+          <button class="chip-btn" type="button" data-filter="material">Material</button>
+          <button class="chip-btn" type="button" data-filter="desenho">Desenho óptico</button>
+          <button class="chip-btn" type="button" data-filter="estetica">Estética</button>
+        </div>
+        <input id="lensSearch" class="search-input" type="search" placeholder="Buscar lente ou indicação..." aria-label="Buscar lente" />
+      </div>
+
+      <div class="split-layout">
+        <div id="lensList" class="list-col"></div>
+        <article id="lensDetail" class="detail-box" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COMO COLOCAR E TIRAR -->
+  <section id="sec-colocar" class="section-view">
+    <div class="panel">
+      <h2>Como Colocar e Tirar — Vídeo e Etapas</h2>
+      <p class="lead">Clique nas etapas à esquerda para ver as dicas e selecione o tipo de lente (gelatinosa, rígida ou escleral) para assistir ao vídeo demonstrativo.</p>
+
+      <div class="split-layout">
+        <div class="list-col" id="stepMenu">
+          <button class="list-btn active" type="button" data-tip="Lave as mãos com sabonete neutro e seque com toalha sem fiapos antes de tocar no estojo.">
+            <strong>1. Preparação</strong>
+            <small>Higiene e superfície limpa</small>
+          </button>
+          <button class="list-btn" type="button" data-tip="Confira se a lente está úmida, sem rasgos e no formato correto. Em lentes esclerais, preencha a concavidade com soro estéril sem conservantes antes de aplicar.">
+            <strong>2. Conferir a lente</strong>
+            <small>Formato e integridade</small>
+          </button>
+          <button class="list-btn" type="button" data-tip="Segure as pálpebras com firmeza e encoste a lente suavemente. Para esclerais, incline o rosto paralelo à mesa com o espelho deitado e use o suporte/ventosa se indicado.">
+            <strong>3. Posicionar e assentar</strong>
+            <small>Encaixe sem forçar</small>
+          </button>
+          <button class="list-btn" type="button" data-tip="Gelatinosa: deslize para a parte branca e pince com as polpas dos dedos. Rígida: puxe o canto externo das pálpebras e pisque ou use ventosa. Escleral: quebre o vácuo pela borda com a ventosa.">
+            <strong>4. Remoção segura</strong>
+            <small>Gelatinosa, rígida e escleral</small>
+          </button>
+        </div>
+
+        <div>
+          <div class="pill-group" id="videoSwitches">
+            <button class="chip-btn active" type="button" data-vid="7Omu_B17dyw">Lente Gelatinosa</button>
+            <button class="chip-btn" type="button" data-vid="0Ar9l4Z8R7s">Lente Rígida (RGP)</button>
+            <button class="chip-btn" type="button" data-vid="XwjpB2HSMzI">Lente Escleral</button>
+          </div>
+          <div class="player-box">
+            <iframe id="ytFrame" src="https://www.youtube.com/embed/7Omu_B17dyw" title="Como colocar e tirar lente de contato" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div id="stepTip" class="tip-box">
+            Lave as mãos com sabonete neutro e seque com toalha sem fiapos antes de tocar no estojo.
+          </div>
+          <div class="alert-box">
+            <strong>Atenção:</strong> Dor forte, vermelhidão persistente ou sensação de cisco que não sai exigem remoção e avaliação com oftalmologista.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LIMPEZA -->
+  <section id="sec-limpeza" class="section-view">
+    <div class="panel">
+      <h2>Guia Interativo de Limpeza e Conservação</h2>
+      <p class="lead">Apenas lentes reutilizáveis passam por limpeza. Lentes de descarte diário vão para o lixo após o uso.</p>
+
+      <div class="pill-group" id="cleanTabs" style="margin-bottom:14px;">
+        <button class="chip-btn active" type="button" data-pane="clean-multiuso">Solução multiuso</button>
+        <button class="chip-btn" type="button" data-pane="clean-peroxido">Peróxido de hidrogênio</button>
+        <button class="chip-btn" type="button" data-pane="clean-estojo">Estojo e rotina</button>
+        <button class="chip-btn" type="button" data-pane="clean-pode">Pode x Não pode</button>
+      </div>
+
+      <div id="clean-multiuso" class="sub-pane active">
+        <ol class="steps-list">
+          <li><strong>Higiene prévia:</strong> lave e seque bem as mãos com toalha sem fiapos.</li>
+          <li><strong>Fricção suave:</strong> coloque a lente na palma da mão, pingue solução multiuso e esfregue com cuidado.</li>
+          <li><strong>Enxágue e armazene:</strong> enxágue conforme o rótulo e guarde no estojo com solução nova.</li>
+          <li><strong>Sem reaproveitamento:</strong> nunca complete o líquido velho e respeite o tempo mínimo de desinfecção.</li>
+        </ol>
+      </div>
+
+      <div id="clean-peroxido" class="sub-pane">
+        <ol class="steps-list">
+          <li><strong>Estojo próprio:</strong> use exclusivamente o estojo neutralizador que acompanha o produto.</li>
+          <li><strong>Tempo completo:</strong> aguarde o tempo indicado no rótulo (em geral, pelo menos 6 horas) antes de colocar nos olhos.</li>
+          <li><strong>Segurança ocular:</strong> nunca pingue peróxido de hidrogênio diretamente no olho.</li>
+        </ol>
+      </div>
+
+      <div id="clean-estojo" class="sub-pane">
+        <div class="check-stack" id="cleanChecklist">
+          <label class="check-row"><input type="checkbox" /> Joguei fora a solução usada do dia anterior.</label>
+          <label class="check-row"><input type="checkbox" /> Enxáguei o estojo apenas com solução própria (nunca água).</label>
+          <label class="check-row"><input type="checkbox" /> Deixei o estojo secar aberto e virado para baixo sobre lenço limpo.</label>
+          <label class="check-row"><input type="checkbox" /> Estou dentro do prazo de troca do estojo (a cada 1 a 3 meses).</label>
+        </div>
+        <div class="progress-txt" id="cleanProgress">0 de 4 etapas marcadas</div>
+      </div>
+
+      <div id="clean-pode" class="sub-pane">
+        <div class="cards-3">
+          <div class="mini-card"><span class="pill-no">NÃO USAR</span><strong>Água, saliva ou soro</strong>Risco elevado de infecções graves na córnea.</div>
+          <div class="mini-card"><span class="pill-no">NÃO REUTILIZAR</span><strong>Descarte diário</strong>Descarte após o uso, mesmo que pareçam limpas.</div>
+          <div class="mini-card"><span class="pill-ok">SEMPRE</span><strong>Contagem pelo prazo</strong>Conte a validade a partir da abertura do par, não só dos dias usados.</div>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <strong>Atenção:</strong> Evite dormir, tomar banho ou nadar com lentes sem liberação médica expressa.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SINAIS DE ALERTA -->
+  <section id="sec-sinais" class="section-view">
+    <div class="panel">
+      <h2>Painel de Sinais de Alerta e Triagem</h2>
+      <p class="lead">Na dúvida, remova as lentes imediatamente, use seus óculos e procure um oftalmologista.</p>
+
+      <div class="pill-group" id="alertTabs" style="margin-bottom:14px;">
+        <button class="chip-btn active" type="button" data-pane="alert-triagem">Verificador de sintomas</button>
+        <button class="chip-btn" type="button" data-pane="alert-conduta">O que fazer agora</button>
+        <button class="chip-btn" type="button" data-pane="alert-evitar">O que evitar</button>
+      </div>
+
+      <div id="alert-triagem" class="sub-pane active">
+        <div class="sym-grid" id="symList">
+          <label class="check-row">
+            <input type="checkbox" data-level="urgent" />
+            <div><strong>Dor ocular</strong><br /><small style="color:var(--muted)">Fisgada, ardência forte ou dor contínua</small></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-level="urgent" />
+            <div><strong>Queda de visão / halos</strong><br /><small style="color:var(--muted)">Embaçamento que não melhora ao piscar</small></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-level="urgent" />
+            <div><strong>Secreção espessa</strong><br /><small style="color:var(--muted)">Pus, muco ou pálpebras coladas</small></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-level="warn" />
+            <div><strong>Vermelhidão persistente</strong><br /><small style="color:var(--muted)">Não clareia após remover a lente</small></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-level="warn" />
+            <div><strong>Sensibilidade à luz</strong><br /><small style="color:var(--muted)">Desconforto em ambientes claros</small></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-level="warn" />
+            <div><strong>Cisco que não sai</strong><br /><small style="color:var(--muted)">Sensação contínua de corpo estranho</small></div>
+          </label>
+        </div>
+
+        <div id="triageResult" class="triage-box">
+          <strong>Nenhum sintoma marcado:</strong> ainda assim, se sentir qualquer desconforto fora do habitual, tire as lentes e prefira os óculos.
+        </div>
+      </div>
+
+      <div id="alert-conduta" class="sub-pane">
+        <ol class="steps-list">
+          <li><strong>Remova as lentes</strong> com as mãos limpas e secas. Não force com unhas ou pinças.</li>
+          <li><strong>Troque para os óculos</strong> e suspenda o uso de lentes até liberação médica.</li>
+          <li><strong>Busque atendimento no mesmo dia</strong> se houver dor forte, secreção ou piora da visão.</li>
+          <li><strong>Leve o estojo e a embalagem</strong> (se solicitado) para ajudar na investigação clínica.</li>
+        </ol>
+      </div>
+
+      <div id="alert-evitar" class="sub-pane">
+        <div class="cards-3">
+          <div class="mini-card"><span class="pill-no">EVITAR</span><strong>Colírios "branqueadores"</strong>Mascaram a vermelhidão sem tratar a causa e atrasam o diagnóstico.</div>
+          <div class="mini-card"><span class="pill-no">EVITAR</span><strong>Insistir com a lente</strong>Microlesões na córnea podem evoluir para úlceras ou infecções graves.</div>
+          <div class="mini-card"><span class="pill-no">EVITAR</span><strong>Automedicação</strong>Não use colírios antibióticos ou corticoides sem prescrição médica.</div>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <strong>Aviso educativo:</strong> Este verificador não substitui avaliação médica. Em caso de piora rápida ou dor intensa, procure um pronto-socorro oftalmológico.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Guia de Lentes de Contato</strong> — Conteúdo exclusivamente educativo e informativo. Não substitui consulta, prescrição ou adaptação presencial com um oftalmologista.
+</footer>
+
+<script>
+(function () {
+  /* ===== 1. MENU-CARROSSEL ANIMADO ===== */
+  const SECTIONS = [
+    { id: "sec-inicio", label: "Início" },
+    { id: "sec-tipos", label: "Tipos de lente" },
+    { id: "sec-colocar", label: "Como colocar e tirar" },
+    { id: "sec-limpeza", label: "Limpeza" },
+    { id: "sec-sinais", label: "Sinais de alerta" }
+  ];
+
+  let activeIdx = 0;
+  const navStage = document.getElementById("navStage");
+
+  const navBtns = SECTIONS.map((sec, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-pill";
+    btn.setAttribute("role", "tab");
+    btn.textContent = sec.label;
+    btn.addEventListener("click", () => goToSection(i));
+    navStage.appendChild(btn);
+    return btn;
+  });
+
+  function goToSection(index) {
+    activeIdx = (index + SECTIONS.length) % SECTIONS.length;
+    renderNav();
+    SECTIONS.forEach((sec, i) => {
+      document.getElementById(sec.id).classList.toggle("active", i === activeIdx);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderNav() {
+    const w = navStage.clientWidth || 760;
+    const step1 = w < 540 ? 155 : 210;
+    const step2 = w < 540 ? 290 : 395;
+    const total = SECTIONS.length;
+
+    navBtns.forEach((btn, i) => {
+      let d = i - activeIdx;
+      if (d > 2) d -= total;
+      if (d < -2) d += total;
+
+      let x = 0, scale = 1, opacity = 1, z = 5;
+      if (Math.abs(d) === 1) {
+        x = d * step1;
+        scale = 0.88;
+        opacity = 0.78;
+        z = 4;
+      } else if (Math.abs(d) === 2) {
+        x = (d > 0 ? 1 : -1) * step2;
+        scale = 0.76;
+        opacity = 0.42;
+        z = 3;
+      }
+
+      btn.classList.toggle("is-center", d === 0);
+      btn.setAttribute("aria-selected", String(d === 0));
+      btn.style.transform = `translate(calc(-50% + ${x}px), -50%) scale(${scale})`;
+      btn.style.opacity = opacity;
+      btn.style.zIndex = z;
+    });
+  }
+
+  document.getElementById("navPrev").addEventListener("click", () => goToSection(activeIdx - 1));
+  document.getElementById("navNext").addEventListener("click", () => goToSection(activeIdx + 1));
+  document.querySelectorAll("[data-go]").forEach((el) => {
+    el.addEventListener("click", () => goToSection(Number(el.dataset.go)));
+  });
+  window.addEventListener("resize", renderNav);
+  renderNav();
+
+  /* ===== 2. EXPLORADOR DE TIPOS DE LENTE ===== */
+  const LENSES = [
+    {
+      id: "gelatinosa",
+      name: "Gelatinosas (Hidrogel / Silicone-Hidrogel)",
+      category: "material",
+      categoryLabel: "Material",
+      tag: "Adaptação mais rápida",
+      summary: "Lentes flexíveis e hidrofílicas. As de silicone-hidrogel oferecem maior permeabilidade ao oxigênio durante o dia.",
+      indication: "Miopia, hipermetropia e rotinas que pedem conforto imediato.",
+      replacement: "Diário, quinzenal, mensal ou conforme prescrição.",
+      care: "Descarte diário dispensa limpeza; reutilizáveis exigem solução multipropósito ou peróxido e estojo limpo.",
+      alert: "Evite dormir com lentes gelatinosas salvo aprovação expressa do médico."
+    },
+    {
+      id: "rgp",
+      name: "Rígidas Gás-Permeáveis (RGP)",
+      category: "material",
+      categoryLabel: "Material",
+      tag: "Alta precisão óptica",
+      summary: "Lentes firmes que mantêm seu formato sobre a córnea, criando uma superfície óptica regular sobre a película lacrimal.",
+      indication: "Ceratocone, astigmatismo irregular, pós-transplante ou alta ametropia.",
+      replacement: "Longa duração (em geral 1 ano ou mais, com revisões periódicas).",
+      care: "Produtos específicos para RGP; não usar soluções comuns de gelatinosas sem orientação.",
+      alert: "A adaptação inicial costuma exigir mais retornos ao consultório para ajuste fino."
+    },
+    {
+      id: "torica",
+      name: "Tóricas",
+      category: "desenho",
+      categoryLabel: "Desenho óptico",
+      tag: "Correção de astigmatismo",
+      summary: "Possuem dois poderes em meridianos perpendiculares e estabilização para manter o eixo alinhado ao piscar.",
+      indication: "Astigmatismo regular associado ou não a miopia/hipermetropia.",
+      replacement: "Diário, quinzenal, mensal ou desenho especial.",
+      care: "Mesma higiene do material base, com atenção extra ao ressecamento.",
+      alert: "Pequenas rotações da lente podem causar visão flutuante; o teste de eixo no consultório é indispensável."
+    },
+    {
+      id: "multifocal",
+      name: "Multifocais",
+      category: "desenho",
+      categoryLabel: "Desenho óptico",
+      tag: "Presbiopia (perto e longe)",
+      summary: "Distribuem zonas de foco para permitir leitura e visão à distância reduzindo a dependência de óculos.",
+      indication: "Presbiopia.",
+      replacement: "Diário, quinzenal, mensal ou desenho especial.",
+      care: "Limpeza rigorosa: depósitos reduzem o contraste mais cedo em desenhos multifocais.",
+      alert: "Pode haver halos leves ao dirigir à noite durante a neuroadaptação."
+    },
+    {
+      id: "colorida",
+      name: "Coloridas (Com ou sem grau)",
+      category: "estetica",
+      categoryLabel: "Estética",
+      tag: "Exige avaliação médica",
+      summary: "Incorporam pigmentos para realçar ou alterar a cor da íris; podem ser planas ou corretivas.",
+      indication: "Finalidade estética ou casos clínicos específicos.",
+      replacement: "Conforme fabricante (diárias, mensais ou anuais).",
+      care: "Nunca compartilhe e siga rigorosamente o descarte e a desinfecção.",
+      alert: "Lentes sem grau não são cosméticos inofensivos: exigem adaptação com oftalmologista."
+    },
+    {
+      id: "escleral",
+      name: "Esclerais",
+      category: "material",
+      categoryLabel: "Material",
+      tag: "Apoio na esclera",
+      summary: "Lentes rígidas de diâmetro amplo que ultrapassam a córnea e apoiam-se na esclera, retendo reservatório líquido.",
+      indication: "Olho seco severo, ceratocone avançado ou córneas irregulares.",
+      replacement: "Uso prolongado sob acompanhamento especializado.",
+      care: "Remoção diária e limpeza com produtos indicados pelo médico. O soro estéril sem conservantes serve só para preencher a lente antes de colocar, não para limpar ou guardar.",
+      alert: "Exigem treino de colocação/remoção e monitoramento periódico."
+    }
+  ];
+
+  let lensCat = "all", lensQuery = "", selectedLens = LENSES[0].id;
+  const lensList = document.getElementById("lensList");
+  const lensDetail = document.getElementById("lensDetail");
+
+  function drawLenses() {
+    const items = LENSES.filter((item) => {
+      const okCat = lensCat === "all" || item.category === lensCat;
+      const hay = `${item.name} ${item.summary} ${item.indication} ${item.tag}`.toLowerCase();
+      return okCat && (!lensQuery || hay.includes(lensQuery));
+    });
+
+    if (!items.length) {
+      lensList.innerHTML = `<div class="list-btn"><strong>Nenhum resultado</strong><small>Tente outro termo ou filtro.</small></div>`;
+      lensDetail.innerHTML = `<p class="lead" style="margin:0;">Ajuste os filtros para ver os detalhes de uma lente.</p>`;
+      return;
+    }
+
+    if (!items.some((i) => i.id === selectedLens)) selectedLens = items[0].id;
+
+    lensList.innerHTML = items.map((item) => `
+      <button class="list-btn ${item.id === selectedLens ? "active" : ""}" type="button" data-id="${item.id}">
+        <strong>${item.name}</strong>
+        <small>${item.categoryLabel} · ${item.tag}</small>
+      </button>
+    `).join("");
+
+    lensList.querySelectorAll("[data-id]").forEach((b) => {
+      b.addEventListener("click", () => { selectedLens = b.dataset.id; drawLenses(); });
+    });
+
+    const cur = items.find((i) => i.id === selectedLens);
+    lensDetail.innerHTML = `
+      <span class="badge">${cur.categoryLabel} · ${cur.tag}</span>
+      <h3 style="margin:0 0 8px;">${cur.name}</h3>
+      <p style="margin:0;">${cur.summary}</p>
+      <div class="specs-grid">
+        <div class="spec-card"><small>Indicação principal</small>${cur.indication}</div>
+        <div class="spec-card"><small>Ciclo / Troca</small>${cur.replacement}</div>
+        <div class="spec-card"><small>Limpeza e rotina</small>${cur.care}</div>
+      </div>
+      <div class="alert-box" style="margin-top:0;"><strong>Atenção:</strong> ${cur.alert}</div>
+    `;
+  }
+
+  document.querySelectorAll("#lensFilters .chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      lensCat = btn.dataset.filter;
+      document.querySelectorAll("#lensFilters .chip-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      drawLenses();
+    });
+  });
+
+  document.getElementById("lensSearch").addEventListener("input", (e) => {
+    lensQuery = e.target.value.trim().toLowerCase();
+    drawLenses();
+  });
+  drawLenses();
+
+  /* ===== 3. COMO COLOCAR E TIRAR ===== */
+  const ytFrame = document.getElementById("ytFrame");
+  const stepTip = document.getElementById("stepTip");
+
+  document.querySelectorAll("#stepMenu .list-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#stepMenu .list-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      stepTip.textContent = btn.dataset.tip;
+    });
+  });
+
+  document.querySelectorAll("#videoSwitches .chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#videoSwitches .chip-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      ytFrame.src = `https://www.youtube.com/embed/${btn.dataset.vid}`;
+    });
+  });
+
+  /* ===== 4. LIMPEZA ===== */
+  document.querySelectorAll("#cleanTabs .chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cleanTabs .chip-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#sec-limpeza .sub-pane").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.pane).classList.add("active");
+    });
+  });
+
+  const cleanChecks = document.querySelectorAll("#cleanChecklist input[type='checkbox']");
+  const cleanProgress = document.getElementById("cleanProgress");
+  cleanChecks.forEach((c) => {
+    c.addEventListener("change", () => {
+      const done = [...cleanChecks].filter((x) => x.checked).length;
+      cleanProgress.textContent = `${done} de ${cleanChecks.length} etapas marcadas`;
+    });
+  });
+
+  /* ===== 5. SINAIS DE ALERTA ===== */
+  document.querySelectorAll("#alertTabs .chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#alertTabs .chip-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#sec-sinais .sub-pane").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.pane).classList.add("active");
+    });
+  });
+
+  const symBoxes = document.querySelectorAll("#symList input[type='checkbox']");
+  const triageResult = document.getElementById("triageResult");
+  symBoxes.forEach((b) => {
+    b.addEventListener("change", () => {
+      const checked = [...symBoxes].filter((x) => x.checked);
+      const hasUrgent = checked.some((x) => x.dataset.level === "urgent");
+      triageResult.className = "triage-box";
+      if (!checked.length) {
+        triageResult.innerHTML = "<strong>Nenhum sintoma marcado:</strong> ainda assim, se sentir qualquer desconforto fora do habitual, tire as lentes e prefira os óculos.";
+      } else if (hasUrgent) {
+        triageResult.classList.add("urgent");
+        triageResult.innerHTML = "<strong>Atenção prioritária:</strong> remova as lentes imediatamente e procure um <strong>oftalmologista ou pronto-socorro no mesmo dia</strong>. Não use colírios por conta própria.";
+      } else {
+        triageResult.classList.add("warn");
+        triageResult.innerHTML = "<strong>Pausa recomendada:</strong> retire as lentes, use os óculos e agende avaliação com seu oftalmologista. Se surgir dor ou piora visual, busque atendimento imediato.";
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
