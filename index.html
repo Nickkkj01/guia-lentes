@@ -2977,5 +2977,728 @@
   });
 })();
 </script>
+  <!-- ===== LIMPEZA EDITORIAL (DESIGN-UNSLOP-SITES) ===== -->
+<style>
+  :root {
+    --unslop-brand: #5e1d55;
+    --unslop-brand-hover: #732468;
+    --unslop-brand-soft: rgba(94, 29, 85, 0.1);
+    --unslop-dark-bg: #0f0f12;
+    --unslop-dark-surface: #17171c;
+    --unslop-dark-border: rgba(255, 255, 255, 0.09);
+    --unslop-light-bg: #ffffff;
+    --unslop-light-alt: #f5f5f7;
+    --unslop-light-border: #e4e4e7;
+    --unslop-ink: #141417;
+    --unslop-ink-muted: #52525b;
+  }
+
+  /* Base neutra limpa */
+  body.unslop-theme {
+    background: var(--unslop-light-bg) !important;
+    color: var(--unslop-ink) !important;
+    font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  }
+
+  .unslop-main-full {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Barra de progresso discreta na cor da marca (sem neon) */
+  .scroll-progress {
+    height: 2px !important;
+    background: var(--unslop-brand) !important;
+    box-shadow: none !important;
+  }
+
+  /* ===== BARRA SUPERIOR MINIMALISTA NEUTRA ===== */
+  .cinema-nav {
+    background: rgba(15, 15, 18, 0.88) !important;
+    border-bottom: 1px solid var(--unslop-dark-border) !important;
+    box-shadow: none !important;
+  }
+
+  .cinema-brand {
+    color: #fafafa !important;
+    letter-spacing: 0.04em !important;
+    text-transform: none !important;
+    font-size: 0.96rem !important;
+  }
+
+  .cinema-brand-dot {
+    width: 10px !important;
+    height: 10px !important;
+    background: transparent !important;
+    border: 2.5px solid #b868ad !important;
+    box-shadow: none !important;
+  }
+
+  .cinema-links button {
+    color: #a1a1aa !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .cinema-links button:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+  }
+
+  .cinema-links button.is-current {
+    color: #ffffff !important;
+    background: var(--unslop-brand) !important;
+    box-shadow: none !important;
+  }
+
+  /* ===== TOPO (HERO) EM ESCURO NEUTRO SEM CLICHÊS DE IA ===== */
+  .hero-header.cinema-hero {
+    background: linear-gradient(180deg, #0d0d10 0%, #141418 100%) !important;
+    border-bottom: 1px solid var(--unslop-dark-border) !important;
+    min-height: 86vh !important;
+    padding: 96px 24px 68px !important;
+  }
+
+  /* Remove marca d'água gigante "LENTES" */
+  .hero-header.cinema-hero::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .unslop-kicker {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding-left: 11px;
+    border-left: 2.5px solid #a8559e;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a1a1aa;
+  }
+
+  .cinema-hero-copy h1 {
+    font-family: "Fredoka", "Nunito", sans-serif !important;
+    font-weight: 600 !important;
+    font-size: clamp(2.35rem, 4.8vw, 3.75rem) !important;
+    line-height: 1.08 !important;
+    color: #fafafa !important;
+    margin: 0 0 16px !important;
+    background: none !important;
+    -webkit-text-fill-color: #fafafa !important;
+  }
+
+  .cinema-hero-sub {
+    color: #b4b4be !important;
+    font-size: 1.05rem !important;
+    line-height: 1.6 !important;
+    margin: 0 0 28px !important;
+    max-width: 46ch;
+  }
+
+  /* Botão principal na cor da marca Só Óculos + secundário neutro */
+  .cinema-cta {
+    background: var(--unslop-brand) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .cinema-cta:hover {
+    background: var(--unslop-brand-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .cinema-cta-secondary {
+    background: transparent !important;
+    color: #e4e4e7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: none !important;
+  }
+
+  .cinema-cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
+    color: #ffffff !important;
+  }
+
+  .cinema-hero-note {
+    color: #71717a !important;
+    font-size: 0.78rem !important;
+    margin-top: 18px !important;
+  }
+
+  .cinema-scroll-cue {
+    color: #71717a !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* Lente 3D integrada em superfície neutra */
+  .hero-header.cinema-hero .lens3d-stage {
+    background: var(--unslop-dark-surface) !important;
+    border: 1px solid var(--unslop-dark-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .hero-header.cinema-hero .lens3d-stage:hover {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 28px 66px rgba(0, 0, 0, 0.52) !important;
+  }
+
+  .hero-header.cinema-hero .lens3d-canvas {
+    background: radial-gradient(circle at 50% 48%, #222229 0%, #111115 72%) !important;
+    border-radius: 14px !important;
+  }
+
+  .lens3d-btns button {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #d4d4d8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+  }
+
+  .lens3d-btns button:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+  }
+
+  .lens3d-btns button.active,
+  .lens3d-btns button[aria-pressed="true"] {
+    background: var(--unslop-brand) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  /* ===== ESTRUTURA DAS SEÇÕES (SEM CAIXAS DENTRO DE CAIXAS) ===== */
+  .section-view.unslop-band {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 64px 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .section-view.unslop-band > * {
+    max-width: 1060px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Remove moldura redundante dos painéis grandes */
+  .section-view.unslop-band .panel,
+  .section-view.unslop-band .panel:hover {
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  /* Remove o brilho radial roxo antigo que seguia o mouse */
+  .home-card::after,
+  .rule-box::after {
+    display: none !important;
+    opacity: 0 !important;
+  }
+
+  /* ===== SEÇÕES CLARAS (CAPÍTULOS 01 A 04) ===== */
+  .section-view.unslop-light-white {
+    background: var(--unslop-light-bg) !important;
+    border-bottom: 1px solid #ececef !important;
+  }
+
+  .section-view.unslop-light-alt {
+    background: var(--unslop-light-alt) !important;
+    border-bottom: 1px solid #e7e7eb !important;
+  }
+
+  .section-view.unslop-light .cinema-chapter-num {
+    color: var(--unslop-brand) !important;
+    background: var(--unslop-brand-soft) !important;
+    border: 1px solid rgba(94, 29, 85, 0.2) !important;
+    font-weight: 800 !important;
+  }
+
+  .section-view.unslop-light .cinema-chapter-line {
+    background: linear-gradient(90deg, #d4d4d8, transparent) !important;
+  }
+
+  .section-view.unslop-light h2,
+  .section-view.unslop-light h3,
+  .section-view.unslop-light h4,
+  .section-view.unslop-light strong,
+  .section-view.unslop-light b {
+    color: var(--unslop-ink) !important;
+  }
+
+  .section-view.unslop-light p,
+  .section-view.unslop-light li,
+  .section-view.unslop-light small,
+  .section-view.unslop-light td,
+  .section-view.unslop-light dd,
+  .section-view.unslop-light label {
+    color: var(--unslop-ink-muted) !important;
+  }
+
+  /* Cartões neutros nas seções claras (contraste sutil conforme fundo da faixa) */
+  .section-view.unslop-light-alt .home-card,
+  .section-view.unslop-light-alt .mini-card,
+  .section-view.unslop-light-alt .rule-box,
+  .section-view.unslop-light-alt .std-card-dark,
+  .section-view.unslop-light-alt [class*="card"],
+  .section-view.unslop-light-alt [class*="box"] {
+    background: #ffffff !important;
+    border: 1px solid var(--unslop-light-border) !important;
+    box-shadow: 0 1px 3px rgba(15, 15, 18, 0.05) !important;
+    transform: translateY(0) !important;
+  }
+
+  .section-view.unslop-light-white .home-card,
+  .section-view.unslop-light-white .mini-card,
+  .section-view.unslop-light-white .rule-box,
+  .section-view.unslop-light-white .std-card-dark,
+  .section-view.unslop-light-white [class*="card"],
+  .section-view.unslop-light-white [class*="box"] {
+    background: #f8f8fa !important;
+    border: 1px solid var(--unslop-light-border) !important;
+    box-shadow: 0 1px 2px rgba(15, 15, 18, 0.04) !important;
+    transform: translateY(0) !important;
+  }
+
+  /* Hover elegante com sombreado limpo em todas as caixas claras (sem neon) */
+  .section-view.unslop-light .home-card:hover,
+  .section-view.unslop-light .mini-card:hover,
+  .section-view.unslop-light .rule-box:hover,
+  .section-view.unslop-light .std-card-dark:hover,
+  .section-view.unslop-light [class*="card"]:hover,
+  .section-view.unslop-light [class*="box"]:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(94, 29, 85, 0.42) !important;
+    box-shadow: 0 14px 32px rgba(15, 15, 18, 0.1),
+                0 2px 6px rgba(15, 15, 18, 0.05) !important;
+  }
+
+  /* Avisos semânticos limpos nas seções claras (verde, amarelo, vermelho contidos) */
+  .section-view.unslop-light .std-card-green {
+    background: #f0fdf4 !important;
+    border: 1px solid #bbf7d0 !important;
+    border-left: 3.5px solid #16a34a !important;
+  }
+  .section-view.unslop-light .std-card-green h3,
+  .section-view.unslop-light .std-card-green h4,
+  .section-view.unslop-light .std-card-green strong {
+    color: #14532d !important;
+  }
+  .section-view.unslop-light .std-card-green:hover {
+    border-color: #86efac !important;
+    border-left-color: #16a34a !important;
+    box-shadow: 0 12px 26px rgba(22, 163, 74, 0.12) !important;
+  }
+
+  .section-view.unslop-light .std-card-yellow {
+    background: #fefce8 !important;
+    border: 1px solid #fef08a !important;
+    border-left: 3.5px solid #ca8a04 !important;
+  }
+  .section-view.unslop-light .std-card-yellow h3,
+  .section-view.unslop-light .std-card-yellow h4,
+  .section-view.unslop-light .std-card-yellow strong {
+    color: #713f12 !important;
+  }
+  .section-view.unslop-light .std-card-yellow:hover {
+    border-color: #fde047 !important;
+    border-left-color: #ca8a04 !important;
+    box-shadow: 0 12px 26px rgba(202, 138, 4, 0.12) !important;
+  }
+
+  .section-view.unslop-light .std-card-red {
+    background: #fff1f2 !important;
+    border: 1px solid #fecdd3 !important;
+    border-left: 3.5px solid #e11d48 !important;
+  }
+  .section-view.unslop-light .std-card-red h3,
+  .section-view.unslop-light .std-card-red h4,
+  .section-view.unslop-light .std-card-red strong {
+    color: #881337 !important;
+  }
+  .section-view.unslop-light .std-card-red:hover {
+    border-color: #fda4af !important;
+    border-left-color: #e11d48 !important;
+    box-shadow: 0 12px 26px rgba(225, 29, 72, 0.12) !important;
+  }
+
+  /* Botões e tabelas nas seções claras (roxo só no ativo) */
+  .section-view.unslop-light button {
+    background: #ffffff !important;
+    color: #27272a !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: 0 1px 2px rgba(15, 15, 18, 0.04) !important;
+  }
+
+  .section-view.unslop-light button:hover {
+    background: #f4f4f5 !important;
+    border-color: #a1a1aa !important;
+  }
+
+  .section-view.unslop-light button.active,
+  .section-view.unslop-light button[aria-pressed="true"],
+  .section-view.unslop-light button[aria-selected="true"] {
+    background: var(--unslop-brand) !important;
+    color: #ffffff !important;
+    border-color: var(--unslop-brand) !important;
+  }
+
+  .section-view.unslop-light button.active *,
+  .section-view.unslop-light button[aria-pressed="true"] *,
+  .section-view.unslop-light button[aria-selected="true"] * {
+    color: #ffffff !important;
+  }
+
+  .section-view.unslop-light input {
+    background: #ffffff !important;
+    color: var(--unslop-ink) !important;
+    border: 1px solid #d4d4d8 !important;
+  }
+
+  .section-view.unslop-light table,
+  .section-view.unslop-light th,
+  .section-view.unslop-light td {
+    border-color: #e4e4e7 !important;
+  }
+
+  .section-view.unslop-light th {
+    background: #f4f4f5 !important;
+    color: var(--unslop-ink) !important;
+  }
+
+  /* ===== SEÇÃO 05 (SINAIS DE ALERTA) EM ESCURO NEUTRO ===== */
+  .section-view.unslop-dark {
+    background: var(--unslop-dark-bg) !important;
+    border-top: 1px solid var(--unslop-dark-border) !important;
+  }
+
+  .section-view.unslop-dark .cinema-chapter-num {
+    color: #e4e4e7 !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+
+  .section-view.unslop-dark .cinema-chapter-line {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent) !important;
+  }
+
+  .section-view.unslop-dark h2,
+  .section-view.unslop-dark h3,
+  .section-view.unslop-dark h4,
+  .section-view.unslop-dark strong,
+  .section-view.unslop-dark b {
+    color: #fafafa !important;
+  }
+
+  .section-view.unslop-dark p,
+  .section-view.unslop-dark li,
+  .section-view.unslop-dark small,
+  .section-view.unslop-dark td,
+  .section-view.unslop-dark dd,
+  .section-view.unslop-dark label {
+    color: #c4c4cc !important;
+  }
+
+  .section-view.unslop-dark .mini-card,
+  .section-view.unslop-dark .rule-box,
+  .section-view.unslop-dark .std-card-dark,
+  .section-view.unslop-dark [class*="card"],
+  .section-view.unslop-dark [class*="box"] {
+    background: var(--unslop-dark-surface) !important;
+    border: 1px solid var(--unslop-dark-border) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+    transform: translateY(0) !important;
+  }
+
+  .section-view.unslop-dark .mini-card:hover,
+  .section-view.unslop-dark .rule-box:hover,
+  .section-view.unslop-dark .std-card-dark:hover,
+  .section-view.unslop-dark [class*="card"]:hover,
+  .section-view.unslop-dark [class*="box"]:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  /* Alertas semânticos no escuro: borda lateral limpa, alto contraste, sem neon */
+  .section-view.unslop-dark .std-card-red {
+    background: #1c1417 !important;
+    border: 1px solid rgba(244, 63, 94, 0.28) !important;
+    border-left: 3.5px solid #f43f5e !important;
+  }
+  .section-view.unslop-dark .std-card-red h3,
+  .section-view.unslop-dark .std-card-red h4,
+  .section-view.unslop-dark .std-card-red strong {
+    color: #fda4af !important;
+  }
+  .section-view.unslop-dark .std-card-red:hover {
+    border-color: rgba(244, 63, 94, 0.52) !important;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  .section-view.unslop-dark .std-card-yellow {
+    background: #1c1912 !important;
+    border: 1px solid rgba(234, 179, 8, 0.28) !important;
+    border-left: 3.5px solid #eab308 !important;
+  }
+  .section-view.unslop-dark .std-card-yellow h3,
+  .section-view.unslop-dark .std-card-yellow h4,
+  .section-view.unslop-dark .std-card-yellow strong {
+    color: #fde047 !important;
+  }
+  .section-view.unslop-dark .std-card-yellow:hover {
+    border-color: rgba(234, 179, 8, 0.52) !important;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  .section-view.unslop-dark .std-card-green {
+    background: #121c17 !important;
+    border: 1px solid rgba(34, 197, 94, 0.28) !important;
+    border-left: 3.5px solid #22c55e !important;
+  }
+  .section-view.unslop-dark .std-card-green h3,
+  .section-view.unslop-dark .std-card-green h4,
+  .section-view.unslop-dark .std-card-green strong {
+    color: #86efac !important;
+  }
+  .section-view.unslop-dark .std-card-green:hover {
+    border-color: rgba(34, 197, 94, 0.52) !important;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  .section-view.unslop-dark button {
+    background: #1e1e24 !important;
+    color: #e4e4e7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+  }
+
+  .section-view.unslop-dark button:hover {
+    background: #27272f !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+  }
+
+  .section-view.unslop-dark button.active,
+  .section-view.unslop-dark button[aria-pressed="true"],
+  .section-view.unslop-dark button[aria-selected="true"] {
+    background: var(--unslop-brand) !important;
+    color: #ffffff !important;
+    border-color: var(--unslop-brand) !important;
+  }
+
+  .section-view.unslop-dark button.active *,
+  .section-view.unslop-dark button[aria-pressed="true"] *,
+  .section-view.unslop-dark button[aria-selected="true"] * {
+    color: #ffffff !important;
+  }
+
+  .section-view.unslop-dark input {
+    background: #16161b !important;
+    color: #fafafa !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+
+  /* ===== BLOCO FINAL DE WHATSAPP E RODAPÉ EM ESCURO NEUTRO ===== */
+  .cinema-cta-section {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 24px 56px !important;
+    background: var(--unslop-dark-bg) !important;
+    box-sizing: border-box !important;
+  }
+
+  .cinema-cta-card {
+    max-width: 1060px !important;
+    margin: 0 auto !important;
+    background: var(--unslop-dark-surface) !important;
+    border: 1px solid var(--unslop-dark-border) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36) !important;
+  }
+
+  .cinema-cta-card:hover {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48) !important;
+  }
+
+  .cinema-cta-badge {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    color: #a1a1aa !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  .cinema-cta-card h2 {
+    color: #fafafa !important;
+  }
+
+  .cinema-cta-card p {
+    color: #b4b4be !important;
+  }
+
+  .cinema-btn-wa {
+    background: var(--unslop-brand) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34) !important;
+  }
+
+  .cinema-btn-wa:hover {
+    background: var(--unslop-brand-hover) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44) !important;
+  }
+
+  .cinema-btn-top {
+    background: transparent !important;
+    color: #e4e4e7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  }
+
+  .cinema-btn-top:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  body.unslop-theme footer {
+    background: #0b0b0e !important;
+    color: #b4b4be !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 28px 20px 40px !important;
+    border-top: 1px solid var(--unslop-dark-border) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.unslop-theme footer p,
+  body.unslop-theme footer small,
+  body.unslop-theme footer span {
+    color: #b4b4be !important;
+  }
+
+  /* Mantém vídeos firmes e toque limpo no celular */
+  .section-view [class*="video"]:hover {
+    transform: none !important;
+  }
+
+  @media (max-width: 768px) {
+    .hero-header.cinema-hero {
+      min-height: auto !important;
+      padding: 76px 16px 40px !important;
+    }
+
+    .unslop-kicker {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .section-view.unslop-band {
+      padding: 38px 14px !important;
+    }
+
+    .cinema-cta-section {
+      padding: 8px 14px 40px !important;
+    }
+  }
+
+  @media (hover: none) {
+    .section-view .home-card:hover,
+    .section-view .mini-card:hover,
+    .section-view .rule-box:hover,
+    .section-view .std-card-dark:hover,
+    .section-view .std-card-green:hover,
+    .section-view .std-card-yellow:hover,
+    .section-view .std-card-red:hover,
+    .section-view [class*="card"]:hover,
+    .section-view [class*="box"]:hover {
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const sections = Array.from(document.querySelectorAll(".section-view"));
+  if (!sections.length) return;
+
+  /* 1. Ativa o tema neutro editorial e expande o container para faixas em largura total */
+  document.body.classList.remove("cinema-all-dark");
+  document.body.classList.add("unslop-theme");
+
+  const mainParent = sections[0].parentElement;
+  if (mainParent && mainParent !== document.body) {
+    mainParent.classList.add("unslop-main-full");
+  }
+
+  /* 2. Alterna faixas claras limpas (01-04) e fecha com Alertas (05) em escuro neutro */
+  sections.forEach((sec, idx) => {
+    const isLastAlerts = idx === sections.length - 1;
+    sec.classList.remove("cinema-band-dark", "cinema-std-band", "unslop-light", "unslop-light-white", "unslop-light-alt", "unslop-dark");
+    sec.classList.add("unslop-band");
+
+    if (isLastAlerts) {
+      sec.classList.add("unslop-dark");
+    } else {
+      sec.classList.add("unslop-light", idx % 2 === 0 ? "unslop-light-alt" : "unslop-light-white");
+    }
+  });
+
+  /* 3. Limpa o cabeçalho: tira bolinha brilhante, degradê no título e chips repetitivos */
+  const heroCopy = document.querySelector(".cinema-hero-copy");
+  if (heroCopy) {
+    heroCopy.innerHTML = `
+      <span class="unslop-kicker">Guia Prático · Só Óculos</span>
+      <h1>Guia Fácil de<br>Lentes de Contato</h1>
+      <p class="cinema-hero-sub">Compare os 3 tipos em 3D, assista ao passo a passo em vídeo e consulte a rotina segura de cuidados.</p>
+      <div class="cinema-hero-actions">
+        <button type="button" class="cinema-cta" id="unslopGoStart">Começar o guia ↓</button>
+        <button type="button" class="cinema-cta-secondary" id="unslopGoVideos">Ir para os vídeos</button>
+      </div>
+      <p class="cinema-hero-note">Conteúdo educativo · Em caso de dor ou vermelhidão, procure seu oftalmologista.</p>
+    `;
+
+    function smoothScroll(sec) {
+      if (!sec) return;
+      const top = sec.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
+    const btnStart = document.getElementById("unslopGoStart");
+    const btnVideos = document.getElementById("unslopGoVideos");
+    if (btnStart) btnStart.addEventListener("click", () => smoothScroll(sections[0]));
+    if (btnVideos) btnVideos.addEventListener("click", () => smoothScroll(sections[2] || sections[0]));
+  }
+
+  /* 4. Remove cores inline antigas (injetadas pelo conversor anterior) para restaurar contraste real */
+  function cleanInlineColors() {
+    document.querySelectorAll(".section-view.unslop-band *, footer, footer *").forEach((el) => {
+      if (el.style && el.style.color) {
+        el.style.removeProperty("color");
+      }
+    });
+  }
+
+  cleanInlineColors();
+  setTimeout(cleanInlineColors, 260);
+  setTimeout(cleanInlineColors, 600);
+  document.addEventListener("click", () => setTimeout(cleanInlineColors, 90));
+})();
+</script>
 </body>
 </html>
