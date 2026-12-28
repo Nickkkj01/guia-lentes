@@ -12,8 +12,7 @@
   <meta property="og:title" content="Guia Fácil de Lentes de Contato" />
   <meta property="og:description" content="Compare os 3 tipos de lente em 3D, assista ao passo a passo em vídeo e confira a rotina segura de cuidados." />
   <meta property="og:url" content="https://nickkkj01.github.io/guia-lentes/" />
-  <!-- PREENCHA AQUI (OPCIONAL): troque NOME-DA-IMAGEM-1.jpg pela foto de capa para a prévia no WhatsApp -->
- <meta property="og:image" content="https://nickkkj01.github.io/guia-lentes/card-tipos.jpg.jpeg" />
+  <meta property="og:image" content="https://nickkkj01.github.io/guia-lentes/card-tipos.jpg.jpeg" />
 
   <!-- Ícone da aba (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F0F12'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%235E1D55' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23E4E4E7' stroke-width='2.5'/%3E%3Ccircle cx='27' cy='27' r='2.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
@@ -721,17 +720,30 @@
       font-size: 0.92rem;
     }
 
-    .video-placeholder code {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: #FFFFFF;
+    .video-caption-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 4px 4px 0;
     }
 
     .video-caption {
       font-size: 0.92rem;
       color: var(--ink-body);
-      padding: 4px 4px 0;
+    }
+
+    .video-ext-link {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--brand);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .video-ext-link:hover {
+      text-decoration: underline;
     }
 
     /* ===== CAPÍTULO 04: LIMPEZA E CUIDADOS ===== */
@@ -1207,7 +1219,10 @@
         <div class="video-layout">
           <div class="card video-frame-card">
             <div class="video-box" id="videoPlayerBox"></div>
-            <p class="video-caption" id="videoCaption"></p>
+            <div class="video-caption-row">
+              <p class="video-caption" id="videoCaption"></p>
+              <a class="video-ext-link" id="videoExtLink" href="#" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+            </div>
           </div>
           <div class="card" id="videoStepsBox"></div>
         </div>
@@ -1330,13 +1345,28 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 
   <script>
-    /* =====================================================================
-       ======= PREENCHA AQUI: SUAS 4 IMAGENS, 3 VÍDEOS E WHATSAPP ==========
-       ===================================================================== */
-   const CONFIG = {
-    /* ===================================================================== */
+    const CONFIG = {
+      /* Troque pelo número real do seu WhatsApp (55 + DDD + número, somente dígitos) */
+      whatsappNumero: "5511989269677",
+      whatsappMensagem: "Olá! Vi o Guia de Lentes de Contato e gostaria de tirar uma dúvida.",
 
-    /* ---------- 1. CONFIGURA IMAGENS DO INÍCIO E LINK DO WHATSAPP ---------- */
+      /* Suas 4 imagens do repositório GitHub */
+      imagens: {
+        imgTipos: "card-tipos.jpg.jpeg",
+        imgColocar: "card-colocar.jpg.jpeg",
+        imgLimpeza: "card-limpeza.jpg.jpeg",
+        imgAlertas: "card-sinais.jpg.jpeg"
+      },
+
+      /* 3 vídeos de como colocar e tirar (YouTube) */
+      videos: {
+        gelatinosa: "https://www.youtube.com/watch?v=tsKWL0CbNbo",
+        rigida: "https://www.youtube.com/watch?v=0Ar9l4Z8R7s",
+        escleral: "https://www.youtube.com/watch?v=XwjpB2HSMzI"
+      }
+    };
+
+    /* ---------- 1. IMAGENS DO INÍCIO E WHATSAPP ---------- */
     const waBtn = document.getElementById("whatsappBtn");
     waBtn.href = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(CONFIG.whatsappMensagem)}`;
 
@@ -1355,7 +1385,7 @@
       img.alt = IMG_ALTS[key] || "Guia de lentes";
       img.loading = "lazy";
       img.onerror = () => {
-        box.innerHTML = `<div class="home-card-fallback">Substitua <strong>${src}</strong> no bloco <code>CONFIG</code> pelo nome exato do arquivo no GitHub.</div>`;
+        box.innerHTML = `<div class="home-card-fallback">Imagem <strong>${src}</strong> não encontrada.</div>`;
       };
       box.appendChild(img);
     });
@@ -1474,6 +1504,7 @@
 
     const videoPlayerBox = document.getElementById("videoPlayerBox");
     const videoCaption = document.getElementById("videoCaption");
+    const videoExtLink = document.getElementById("videoExtLink");
     const videoStepsBox = document.getElementById("videoStepsBox");
 
     function createVideoNode(rawSource, title) {
@@ -1483,15 +1514,10 @@
         const iframe = document.createElement("iframe");
         iframe.src = `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
         iframe.title = title;
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allowFullscreen = true;
         return iframe;
-      }
-      if (!src || src.startsWith("SEU_VIDEO_")) {
-        const ph = document.createElement("div");
-        ph.className = "video-placeholder";
-        ph.innerHTML = `<strong>Vídeo pronto para conectar</strong><span>Substitua <code>${src}</code> no bloco <code>CONFIG</code> pelo nome do arquivo <code>.mp4</code> no GitHub ou por um link do YouTube.</span>`;
-        return ph;
       }
       const video = document.createElement("video");
       video.src = src;
@@ -1504,9 +1530,12 @@
     function renderVideoTab(key) {
       const info = VIDEO_DATA[key];
       if (!info) return;
+      const url = (CONFIG.videos[key] || "").trim();
       videoPlayerBox.innerHTML = "";
-      videoPlayerBox.appendChild(createVideoNode(CONFIG.videos[key], info.title));
+      videoPlayerBox.appendChild(createVideoNode(url, info.title));
       videoCaption.textContent = info.caption;
+      videoExtLink.href = url;
+      videoExtLink.style.display = url.startsWith("http") ? "inline-block" : "none";
       videoStepsBox.innerHTML = `
         <h3>${info.title}</h3>
         <ol>${info.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
@@ -1545,7 +1574,7 @@
     window.addEventListener("scroll", updateOnScroll, { passive: true });
     updateOnScroll();
 
-    /* ---------- 5. MODELO 3D INTERATIVO DAS LENTES (THREE.JS) ---------- */
+    /* ---------- 5. MODELO 3D INTERATIVO DAS LENTES (ENQUADRADO) ---------- */
     (function initLens3D() {
       const wrap = document.getElementById("lensCanvasWrap");
       const nameEl = document.getElementById("lens3dName");
@@ -1558,9 +1587,9 @@
           name: "Lente Gelatinosa",
           desc: "Flexível, borda suave e adaptação rápida para a rotina.",
           spec: "Ø 14,2 mm",
-          radius: 1.48,
-          depth: 0.62,
-          thickness: 0.055,
+          radius: 1.08,
+          depth: 0.46,
+          thickness: 0.045,
           color: 0xbfe9ff,
           edgeColor: 0x7dd3fc,
           opacity: 0.44
@@ -1569,9 +1598,9 @@
           name: "Lente Rígida (RGP)",
           desc: "Diâmetro compacto, firme e com excelente nitidez óptica.",
           spec: "Ø 9,5 mm",
-          radius: 1.04,
-          depth: 0.48,
-          thickness: 0.075,
+          radius: 0.78,
+          depth: 0.36,
+          thickness: 0.06,
           color: 0xd8d8ff,
           edgeColor: 0xc084fc,
           opacity: 0.56
@@ -1580,9 +1609,9 @@
           name: "Lente Escleral",
           desc: "Cúpula ampla que apoia na esclera sem tocar a córnea.",
           spec: "Ø 16,5 mm",
-          radius: 1.72,
-          depth: 0.92,
-          thickness: 0.085,
+          radius: 1.26,
+          depth: 0.66,
+          thickness: 0.065,
           color: 0xc4e7ff,
           edgeColor: 0xd994cf,
           opacity: 0.48
@@ -1598,12 +1627,11 @@
       }
 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
       wrap.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-      camera.position.set(0, 0.55, 5.1);
+      const camera = new THREE.PerspectiveCamera(34, 1.5, 0.1, 100);
+      camera.position.set(0, 0.55, 6.6);
 
       scene.add(new THREE.AmbientLight(0xffffff, 0.85));
 
@@ -1620,7 +1648,7 @@
       scene.add(fillLight);
 
       const lensGroup = new THREE.Group();
-      lensGroup.rotation.x = 0.46;
+      lensGroup.rotation.x = 0.44;
       scene.add(lensGroup);
 
       function buildLensMesh(cfg) {
@@ -1632,14 +1660,12 @@
 
         const pts = [];
         const steps = 28;
-        /* Perfil externo da cúpula */
         for (let i = 0; i <= steps; i++) {
           const t = i / steps;
           const x = t * cfg.radius;
           const y = cfg.depth * (1 - t * t) - cfg.depth * 0.45;
           pts.push(new THREE.Vector2(x, y));
         }
-        /* Perfil interno para dar espessura óptica real */
         for (let i = steps; i >= 0; i--) {
           const t = i / steps;
           const x = Math.max(0.001, t * (cfg.radius - cfg.thickness * 0.55));
@@ -1661,8 +1687,7 @@
         });
         lensGroup.add(new THREE.Mesh(geo, mat));
 
-        /* Borda óptica sutil para evidenciar o diâmetro */
-        const rimGeo = new THREE.TorusGeometry(cfg.radius - 0.01, 0.018, 16, 96);
+        const rimGeo = new THREE.TorusGeometry(cfg.radius - 0.01, 0.015, 16, 96);
         const rimMat = new THREE.MeshStandardMaterial({
           color: cfg.edgeColor,
           roughness: 0.25,
@@ -1676,7 +1701,7 @@
         lensGroup.add(rim);
       }
 
-      let currentScale = 0.86;
+      let currentScale = 0.88;
       function selectLens(key) {
         const cfg = PROFILES[key];
         if (!cfg) return;
@@ -1684,7 +1709,7 @@
         nameEl.textContent = cfg.name;
         descEl.textContent = cfg.desc;
         specEl.textContent = cfg.spec;
-        currentScale = 0.84;
+        currentScale = 0.88;
       }
 
       selectLens("gelatinosa");
@@ -1697,7 +1722,6 @@
         });
       });
 
-      /* Interação de arrastar (mouse e toque) */
       let dragging = false;
       let prevX = 0;
       let prevY = 0;
@@ -1714,7 +1738,7 @@
         const dx = e.clientX - prevX;
         const dy = e.clientY - prevY;
         lensGroup.rotation.y += dx * 0.012;
-        lensGroup.rotation.x = Math.max(-1.1, Math.min(1.4, lensGroup.rotation.x + dy * 0.012));
+        lensGroup.rotation.x = Math.max(-1.0, Math.min(1.25, lensGroup.rotation.x + dy * 0.012));
         prevX = e.clientX;
         prevY = e.clientY;
       });
@@ -1723,12 +1747,11 @@
       wrap.addEventListener("pointerup", stopDrag);
       wrap.addEventListener("pointercancel", stopDrag);
 
-      /* Reação suave à rolagem da página */
       let lastScroll = window.scrollY || 0;
       let scrollBoost = 0;
       window.addEventListener("scroll", () => {
         const cur = window.scrollY || 0;
-        scrollBoost += (cur - lastScroll) * 0.014;
+        scrollBoost += (cur - lastScroll) * 0.012;
         lastScroll = cur;
       }, { passive: true });
 
@@ -1736,11 +1759,14 @@
         const w = wrap.clientWidth;
         const h = wrap.clientHeight;
         if (!w || !h) return;
-        camera.aspect = w / h;
+        const aspect = w / h;
+        camera.aspect = aspect;
+        camera.position.z = aspect < 1.25 ? 6.6 * (1.25 / Math.max(0.7, aspect)) : 6.6;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
       }
 
+      resize3D();
       if ("ResizeObserver" in window) {
         new ResizeObserver(resize3D).observe(wrap);
       } else {
@@ -1751,19 +1777,19 @@
       function animate() {
         requestAnimationFrame(animate);
         t += 0.018;
-        const p = Math.min(1, (window.scrollY || 0) / 380);
+        const p = Math.min(1, (window.scrollY || 0) / 420);
 
         if (!dragging) {
-          lensGroup.rotation.y += 0.007 + scrollBoost * 0.12;
-          lensGroup.rotation.x += ((0.46 + p * 0.65) - lensGroup.rotation.x) * 0.06;
-          lensGroup.position.y = Math.sin(t) * 0.06;
+          lensGroup.rotation.y += 0.007 + scrollBoost * 0.1;
+          lensGroup.rotation.x += ((0.44 + p * 0.45) - lensGroup.rotation.x) * 0.06;
+          lensGroup.position.y = Math.sin(t) * 0.04;
         }
         scrollBoost *= 0.88;
 
         if (currentScale < 1) {
           currentScale += (1 - currentScale) * 0.12;
         }
-        lensGroup.scale.setScalar(currentScale * (1 + p * 0.18));
+        lensGroup.scale.setScalar(currentScale * (1 + p * 0.08));
         renderer.render(scene, camera);
       }
       animate();
